@@ -1,0 +1,27 @@
+{
+  "svg": "refined.svg",
+  "width": 972,
+  "height": 612,
+  "caption": "OMAC varies one programmer prompt at a time and ranks candidates by the whole team’s training Pass@1. The Semantic Initializer and Contrastive Comparator are LLMs. The prompts, ranks and three-step excerpt are illustrative. Sampling one candidate at random from each half (rounded down) pairs B with A and excludes C in this round. The comparator proposes D, which joins the pool and undergoes team evaluation before resampling. Joint optimization keeps the highest-scoring candidate after each search while the other dimension stays fixed. The best training configuration runs on test queries.",
+  "accent": 1,
+  "roles": [
+    {"name":"Labels and edges","color":"#252337","tones":{"#252337":100,"#F0EFF5":10}},
+    {"name":"Agent prompts","color":"#5145AA","tones":{"#5145AA":100,"#E6E3FA":10}},
+    {"name":"Controllers","color":"#963A6C"},
+    {"name":"Positive parent","color":"#12685D","tones":{"#12685D":100,"#DAF1EA":10}},
+    {"name":"Negative parent","color":"#9D4428","tones":{"#9D4428":100,"#FAE6DB":10}},
+    {"name":"Team background","color":"#1E1D2E"}
+  ],
+  "panels": [
+    {"name":"Training","role":1,"box":[3,2,966,373]},
+    {"name":"Targets","role":2,"box":[3,380,966,107]},
+    {"name":"Joint optimization","role":0,"box":[3,491,966,120]}
+  ],
+  "elbows": [],
+  "title": "OMAC · Team trials",
+  "note": "Three programmer prompts pass through the same team. The dashed orbit returns D for scoring before another pair is sampled.",
+  "zh": {
+    "label":"团队评测回路",
+    "note":"借鉴 Funtech 的环形构图，突出同一团队如何评测三个提示词。虚线将 D 送回团队，评分后再抽取下一对。"
+  }
+}

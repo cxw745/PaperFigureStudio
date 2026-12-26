@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.75in" height="4.25in" viewBox="0 0 972 612">
+<title>OMAC • One prompt changes, the whole team scores</title>
+<desc>Three programmer prompts are ranked by team training Pass@1. The comparator contrasts B with A. Its new prompt D returns for evaluation before the next pair is sampled.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#252337}
+.head{font-size:21px;font-weight:bold}.key{font-weight:bold}.light{fill:#fff}.agent{fill:#5145AA}.control{fill:#963A6C}.pos{fill:#12685D}.neg{fill:#9D4428}
+.edge{fill:none;stroke:#252337;stroke-width:2;marker-end:url(#tip)}
+</style>
+<defs>
+<marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#252337" d="M0 0L6 3 0 6Z"/></marker>
+<marker id="back" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#5145AA" d="M0 0L6 3 0 6Z"/></marker>
+<g id="writer"><circle r="18" fill="#E6E3FA"/><path d="M-6-6L-13 0-6 6M6-6L13 0 6 6M3-10L-3 10" fill="none" stroke="#5145AA" stroke-width="2.5"/></g>
+<g id="tester"><circle r="18" fill="#F0EFF5"/><path d="M-6-11H6M-4-11V-4L-11 8Q-12 10-9 10H9Q12 10 11 8L4-4V-11M-7 2H7" fill="none" stroke="#252337" stroke-width="2.2"/><path d="M-7 3H7L10 9H-10Z" fill="#252337"/></g>
+<g id="trial"><use href="#writer" x="-62"/><use href="#tester"/><use href="#writer" x="62"/><path d="M-39 0H-24M23 0H38" stroke="white" stroke-width="2"/><path d="M-30-5L-22 0-30 5M32-5L40 0 32 5" fill="white"/></g>
+<circle id="in" r="7" fill="#963A6C"/><circle id="out" r="6" fill="none" stroke="#858297" stroke-width="2"/>
+</defs>
+<g id="search">
+<text x="9" y="28" class="head">Fun-1  /  Change only the programmer prompt</text>
+<text x="961" y="28" text-anchor="end">Code generation on training tasks</text>
+<g text-anchor="middle">
+<text x="136" y="81" class="key agent">Semantic Initializer</text>
+<text x="136" y="105">Task + team + role</text>
+<circle cx="411" cy="187" r="130" fill="#1E1D2E"/>
+<ellipse cx="411" cy="187" rx="142" ry="124" transform="rotate(-48 411 187)" fill="none" stroke="#9690BC" stroke-width="1.6"/>
+<text x="411" y="101" class="key light">Team trials</text>
+<use href="#trial" x="411" y="141"/><use href="#trial" x="411" y="192"/><use href="#trial" x="411" y="243"/>
+<text x="411" y="288" class="light">Write › test › revise</text>
+<text x="605" y="81" class="key">Pass@1</text><text x="605" y="105">Team rank</text>
+<text x="830" y="81" class="key agent">Contrastive Comparator</text>
+<text x="830" y="105">Sample a high–low pair</text>
+</g>
+<rect x="9" y="121" width="254" height="40" rx="20" fill="#DAF1EA"/>
+<rect x="9" y="172" width="254" height="40" rx="20" fill="#F0EFF5"/>
+<rect x="9" y="223" width="254" height="40" rx="20" fill="#FAE6DB"/>
+<circle cx="29" cy="141" r="18" fill="#12685D"/><circle cx="29" cy="192" r="18" fill="#252337"/><circle cx="29" cy="243" r="18" fill="#9D4428"/>
+<g text-anchor="middle"><text x="29" y="147" class="key light">B</text><text x="29" y="198" class="key light">C</text><text x="29" y="249" class="key light">A</text></g>
+<text x="54" y="147">Write <tspan class="key pos">commented</tspan> code.</text>
+<text x="54" y="198">Use clear names.</text><text x="54" y="249">Write code.</text>
+<path class="edge" d="M268 141H287"/><path class="edge" d="M268 192H279"/><path class="edge" d="M268 243H291"/>
+<path class="edge" d="M538 141H558"/><path class="edge" d="M545 192H558"/><path class="edge" d="M533 243H558"/>
+<text x="565" y="147" class="key pos">B  High  +</text><text x="565" y="198">C  Middle</text><text x="565" y="249" class="key neg">A  Low  −</text>
+<path class="edge" d="M650 141Q677 141 693 165"/><path class="edge" d="M650 243Q677 243 693 219"/>
+<g text-anchor="middle">
+<text x="830" y="157" class="key">B adds comments to A.</text>
+<text x="830" y="183">Could comments make</text><text x="830" y="205">the logic clearer?</text>
+<path d="M830 216V242" class="edge"/>
+<rect x="696" y="251" width="268" height="66" rx="33" fill="#E6E3FA"/>
+<circle cx="729" cy="284" r="21" fill="#5145AA"/><text x="729" y="290" class="key light">D</text>
+<text x="851" y="279" class="key agent">Explain each step</text>
+<text x="851" y="300" class="key agent">in code comments.</text>
+</g>
+<path d="M830 321C830 384 230 394 230 290Q230 275 282 275L306 275" fill="none" stroke="#5145AA" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#back)"/>
+<text x="522" y="342" text-anchor="middle" class="key agent">Add and score D before resampling.</text>
+</g>
+<g id="targets" text-anchor="middle">
+<path d="M9 396H93M293 396H373M398 396H524M837 396H963" stroke="#A7A5B3" stroke-width="1.5"/>
+<text x="193" y="402" class="key agent">Agent functionality</text><text x="680" y="402" class="key control">Structure via LLM controllers</text>
+<use href="#writer" x="63" y="433"/><path class="edge" d="M86 433H110"/><use href="#writer" x="134" y="433"/>
+<path d="M140 425L155 410 161 416 146 431 138 433Z" stroke="#5145AA" fill="white" stroke-width="2"/>
+<use href="#writer" x="251" y="433"/><text x="284" y="440" class="head agent">+</text><use href="#tester" x="317" y="433"/>
+<g transform="translate(427 423)"><use href="#out"/><use href="#out" x="19"/><use href="#out" y="20"/><use href="#out" x="19" y="20"/><path class="edge" d="M33 10H60"/><use href="#in" x="76"/><use href="#out" x="95"/><use href="#in" x="76" y="20"/><use href="#in" x="95" y="20"/></g>
+<g transform="translate(633 422)"><use href="#in"/><use href="#out" y="20"/><use href="#out" x="38"/><use href="#in" x="38" y="20"/><use href="#in" x="76"/><use href="#in" x="76" y="20"/><path class="edge" d="M12 10H27"/><path class="edge" d="M50 10H65"/></g>
+<g transform="translate(829 418)"><use href="#in"/><use href="#in" y="30"/><use href="#in" x="78"/><use href="#in" x="78" y="30"/><path class="edge" d="M10 0H66"/><path class="edge" d="M9 5L66 21"/><path class="edge" d="M10 30H66"/></g>
+<text x="99" y="476"><tspan class="key agent">Fun-1</tspan>  Edit agent</text><text x="284" y="476"><tspan class="key agent">Fun-2</tspan>  Add agent</text>
+<text x="475" y="476"><tspan class="key control">Str-1</tspan>  Select team</text><text x="671" y="476"><tspan class="key control">Str-2</tspan>  Pick per step</text><text x="868" y="476"><tspan class="key control">Str-3</tspan>  Route messages</text>
+</g>
+<g id="joint">
+<path d="M9 494H963" stroke="#A7A5B3" stroke-width="1.5"/>
+<text x="9" y="521" class="head">Joint optimization</text><text x="218" y="521">Keep the best candidate after each search, then switch dimensions.</text>
+<text x="9" y="557" class="key agent">Fun-1   Programmer</text><text x="9" y="597" class="key control">Str-1    Team selection</text>
+<g text-anchor="middle">
+<g id="turn"><rect x="215" y="535" width="102" height="32" rx="16" fill="#5145AA"/><text x="266" y="557" class="key light">Optimize</text><text x="266" y="597">Fixed</text>
+<text x="392" y="557">Fixed</text><rect x="341" y="575" width="102" height="32" rx="16" fill="#963A6C"/><text x="392" y="597" class="key light">Optimize</text>
+<path class="edge" d="M314 560L343 580"/></g>
+<use href="#turn" x="252"/><path class="edge" d="M440 580L469 560"/>
+<path class="edge" d="M705 543H715V599H705M715 571H742"/>
+<text x="856" y="553" class="key">Best training setup</text><path class="edge" d="M856 561V580"/><text x="856" y="601">Run on test queries</text>
+</g></g>
+</svg>

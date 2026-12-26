@@ -1,8 +1,11 @@
 <!doctype html>
+<!-- Paper Figure Studio © 2026 cxw745 · https://github.com/cxw745/PaperFigureStudio
+     Viewer license CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/ -->
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paper Figure Studio</title>
+<meta name="author" content="cxw745">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6f9;color:#17344a;font:14px/1.5 -apple-system,"PingFang SC",sans-serif}
@@ -143,7 +146,7 @@ header{padding:12px 16px}
 #paper{font-weight:500;letter-spacing:0;margin-left:10px;font-size:14px}
 section{min-width:0}
 #viewport{height:calc(100vh - 285px)}
-#viewport canvas{border-radius:2px}
+#viewport canvas{border-radius:2px;background-size:100% 100%;background-repeat:no-repeat}
 #error{color:#a03824;padding:10px 18px}
 #language{font:inherit;background:white;color:#17344a;cursor:pointer;border:1px solid #c8d8e0;border-radius:8px;padding:7px}
 #compare{margin-left:auto;color:#005f59;background:#edf8f6;border-color:#b4dcd5;font-weight:600;font-size:13px;padding:5px 11px}
@@ -170,6 +173,23 @@ html[lang=en] #editor .pair button{font-size:12px}
 html[lang=en] .samples button{white-space:normal}
 @media(max-width:1080px){#pairViews{grid-template-columns:1fr}#pairViews img{max-height:none}}
 @media(max-width:940px){#viewport{height:46vh}}
+.versionBar{gap:8px;padding:9px 14px}
+.versionBar button{font-size:13px;padding:5px 10px}
+.variantNav{display:inline-flex;align-items:center;border:1px solid #c9dcdf;border-radius:8px;overflow:hidden;background:#f6fafb;color:#174b54}
+.variantNav button{display:grid;place-items:center;border:0;border-radius:0;color:#006e68;background:transparent;padding:0;width:31px;height:30px}
+.variantNav button:hover{background:#e0f1ee}
+.variantNav button:focus-visible{outline:2px solid #007068;outline-offset:-3px}
+.variantNav svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.variantNav span{min-width:47px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
+#revisionNote{flex:1;min-width:7em;line-height:1.4}
+#requests{width:min(420px,92vw);padding:20px;border:1px solid #d7e1e6;border-radius:14px;color:inherit}
+#requests::backdrop{background:#132c4066}
+#requests .row{margin-bottom:14px}
+#requests .actions{margin:14px 0}
+#requests input{width:80px;color:inherit;font:inherit;padding:7px;border:1px solid #c8d6e0;border-radius:7px}
+#requests textarea{margin-bottom:12px;min-height:134px;background:#f6f9fa}
+#requests small{display:block;margin-top:9px}
+@media(max-width:1180px){#revisionNote{order:5;flex-basis:100%}}
 </style>
 <header>
   <h1>Paper Figure Studio<span id="paper"></span></h1>
@@ -185,9 +205,16 @@ html[lang=en] .samples button{white-space:normal}
 <main>
   <section>
     <div class="versionBar">
-      <strong id="figureName"></strong>
       <select id="versions" aria-label="Version"></select>
+      <div class="variantNav" id="variantNav" hidden>
+        <button id="previousVariant"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+        <span id="variantCount" aria-live="polite"></span>
+        <button id="nextVariant"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+      <strong id="figureName"></strong>
       <span id="revisionNote"></span>
+      <button id="requestVariants"></button>
+      <button id="toggleControl" hidden></button>
       <button hidden id="compare">Before &amp; after</button>
     </div>
     <div class="tools">
@@ -226,9 +253,25 @@ html[lang=en] .samples button{white-space:normal}
     </footer>
   </aside>
 </main>
+<dialog id="requests" aria-labelledby="requestTitle">
+  <div class="row"><h2 id="requestTitle"></h2><button id="closeRequest"></button></div>
+  <p id="requestHelp"></p>
+  <div class="actions">
+    <button data-number="1">1</button><button data-number="3">3</button>
+    <button data-number="5">5</button><button data-number="10">10</button>
+    <input id="requestedCount" type="number" min="1" step="1" required value="1">
+  </div>
+  <textarea id="requestText" readonly></textarea>
+  <button id="copyRequest" class="primary"></button>
+  <small id="requestStatus" role="status"></small>
+</dialog>
 <dialog id="comparison" aria-labelledby="compareTitle">
   <div class="row"><h2 id="compareTitle"></h2>
+    <div id="pairNav" class="variantNav" hidden></div>
     <div class="actions">
+      <button id="byGuide" hidden></button>
+      <button id="byControl" hidden></button>
+      <button id="byVariant" hidden></button>
       <button id="byVersion">Versions</button>
       <button id="byStyle">Original vs. styled</button>
     </div>
@@ -237,7 +280,20 @@ html[lang=en] .samples button{white-space:normal}
 </dialog>
 <script src="./catalog.js"></script>
 <script>
-const {paper,entries,key} = window.figureCatalog
+const {paper,entries:rounds,key} = window.figureCatalog
+// 版本选择器只列绘图轮次。方案和对照共用版本号，各自拥有独立图源和批注。
+const entries=[]
+const roundStarts=[]
+for(const round of rounds){
+  const first=entries.length
+  roundStarts.push(first)
+  const variants=[round,...(round.alternatives??[])]
+  const batch={first,size:variants.length,control:round.control?first+variants.length:null,pairing:round.pairing,parent:round.parent}
+  if(round.control) variants.push(round.control)
+  for(const drawing of variants){
+    entries.push({...drawing,group:round.group,version:round.version,date:round.date,batch})
+  }
+}
 const figures=entries.map(()=>null)
 const get = id => document.getElementById(id)
 get("paper").textContent=paper
@@ -283,9 +339,10 @@ function selectFigure(index){
   board.height = current().image.naturalHeight
   const entry=entries[index]
   for(const tab of get("tabs").children) tab.setAttribute("aria-pressed",tab.dataset.group===entry.group)
-  get("figureName").textContent=current().labels.label
+  get("figureName").textContent=entry.batch.pairing?drawingID(entry):current().labels.label
   get("revisionNote").textContent=current().labels.note
-  get("compare").hidden=groups.get(entry.group).length<2&&!current().svg
+  updateVariants(index)
+  get("compare").hidden=groups.get(entry.group).length<2&&!current().svg&&entry.batch.size===1&&entry.batch.control===null
   get("figureCaption").textContent=current().caption??""
   const versions=get("versions")
   versions.replaceChildren()
@@ -295,7 +352,7 @@ function selectFigure(index){
     option.title=version.note
     versions.add(option)
   }
-  versions.value=String(index)
+  versions.value=String(entry.batch.first)
   setupStudio()
   fit()
   refresh()
@@ -354,9 +411,11 @@ function drawMark(ctx,mark,number){
 }
 function paint(){
   const ctx=board.getContext("2d")
-  ctx.fillStyle="white"
-  ctx.fillRect(0,0,board.width,board.height)
-  ctx.drawImage(current().image,0,0)
+  // 让浏览器按显示尺寸绘制矢量图，批注始终使用源图坐标。
+  const fig=current()
+  ctx.clearRect(0,0,board.width,board.height)
+  board.style.backgroundImage=fig.svg?'url("'+fig.image.src+'")':"none"
+  if(!fig.svg) ctx.drawImage(fig.image,0,0)
   marks().forEach((mark,i)=>drawMark(ctx,mark,i+1))
   if(draft) drawMark(ctx,draft,marks().length+1)
 }
@@ -461,6 +520,7 @@ function coordinates([x,y]){
 }
 get("copy").onclick=async()=>{
   const lines=[paper+" · "+figureLabel(entries[active].group)+" · "+current().name+say(", image ","，原图 ")+board.width+"×"+board.height+say(", origin at top left","，左上角为原点")]
+  lines.push(say("Revise only this drawing. Add one revision with ","仅改当前图，下一轮只追加一张，使用 ")+"add --from "+entries[active].uid)
   if(current().svg) lines.push(...styleLines(current()))
   marks().forEach((mark,i)=>{
     const step=Math.max(1,Math.ceil(mark.points.length/12))
@@ -492,6 +552,7 @@ get("save").onclick=()=>{
   output.height=Math.max(board.height,blocks.reduce((y,lines)=>y+lines.length*32+32,95))
   ctx.fillStyle="white"
   ctx.fillRect(0,0,output.width,output.height)
+  if(current().svg) ctx.drawImage(current().image,0,0)
   ctx.drawImage(board,0,0)
   if(blocks.length){
     ctx.fillStyle="#f1f5f9"
@@ -562,19 +623,20 @@ async function navigate(index){
   }
 }
 function init(){
-  entries.forEach((entry,i)=>{
+  for(const i of roundStarts){
+    const entry=entries[i]
     if(!groups.has(entry.group)) groups.set(entry.group,[])
     groups.get(entry.group).unshift(i)
-  })
+  }
   for(const [group,indices] of groups){
     const tab=document.createElement("button")
     tab.dataset.group=group
-    tab.onclick=()=>navigate(versionsSeen.get(group)??indices[0])
+    tab.onclick=()=>navigate(versionsSeen.get(group)??roundStart(indices[0]))
     get("tabs").append(tab)
   }
   localizePage()
-  get("versions").onchange=e=>navigate(Number(e.target.value))
-  navigate(entries.length-1)
+  get("versions").onchange=e=>navigate(roundStart(Number(e.target.value)))
+  navigate(roundStart(roundStarts.at(-1)))
 }
 init()
 </script>

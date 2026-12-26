@@ -1,0 +1,17 @@
+{
+  "title":"Direct drawing",
+  "note":"Paper text only · no figure guide",
+  "zh":{"label":"直接版","note":"只读论文文字，未用绘图指南"},
+  "svg":"direct-studio.svg",
+  "width":972,"height":630,
+  "caption":"OMAC searches for a prompt for one agent or controller at a time. Each candidate is judged by the whole team’s performance on training tasks. A randomly sampled high–low pair informs a new proposal, which is evaluated before selection. The joint search alternates dimensions. Icons and score bars are schematic.",
+  "roles":[
+    {"name":"Agents","color":"#175794","tones":{"#175794":100,"#daeafd":16,"#e4effc":11}},
+    {"name":"Structure and upper group","color":"#006956","tones":{"#006956":100,"#e2f4ef":10}},
+    {"name":"Lower group","color":"#ae590f","tones":{"#ae590f":100,"#804007":100}},
+    {"name":"Type and connections","color":"#1d3143","tones":{"#1d3143":100,"#293e52":95,"#4a5f73":82,"#526e86":77,"#8f9fae":50,"#becbd3":30}},
+    {"name":"Phase bands","color":"#edf2f6"}
+  ],
+  "panels":[{"name":"Dimensions","role":0,"box":[8,3,956,148]},{"name":"Search","role":1,"box":[8,161,956,275]},{"name":"Schedule","role":2,"box":[8,449,956,121]}],
+  "accent":0
+}

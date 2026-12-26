@@ -1,0 +1,8 @@
+{
+  "pairs":[
+    {"draft":"direct/direct.json","refined":"direct/refined.json"},
+    {"draft":"designed/academic.json","refined":"designed/refined/academic.json"},
+    {"draft":"designed/style-a.json","refined":"designed/refined/style-a.json","reference":"https://muuuuu.org/zh/industry/sports/25541.html"},
+    {"draft":"designed/style-b.json","refined":"designed/funtech/refined.json","reference":"https://muuuuu.org/zh/color/black/25518.html"}
+  ]
+}

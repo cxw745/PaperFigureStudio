@@ -32,10 +32,19 @@ function prepareStudio(fig, savedStyle){
   const bindings=new Map()
   fig.roles.forEach((role,index)=>{
     for(const [source,tone] of Object.entries(role.tones)){
-      bindings.set(source.toLowerCase(),{index,tone,original:role.originals?.[source]})
+      bindings.set(source.toLowerCase(),{index,tone,original:role.originals?.[source]??source})
     }
   })
   fig.paints=[]
+  fig.cssPaints=[]
+  // 共享样式表中的填充和描边与图元属性使用同一组颜色。
+  for(const item of root.querySelectorAll("style")){
+    const parts=item.textContent.split(/(\b(?:fill|stroke)\s*:\s*)(#[a-f0-9]{6})\b/gi)
+    if(parts.length>1){
+      const colors=parts.map((part,i)=>i%3===2?bindings.get(part.toLowerCase())??part:part)
+      fig.cssPaints.push({item,parts:colors})
+    }
+  }
   for(const item of root.querySelectorAll("[fill],[stroke]")){
     for(const attr of ["fill","stroke"]){
       const binding=bindings.get(item.getAttribute(attr)?.toLowerCase())
@@ -105,16 +114,23 @@ function panelColor(fig,i){
   const s=fig.style
   return s.backs[i]??colorMix(s.colors[fig.panels[i].role],s.tint)
 }
+function paintColor(fig,paint){
+  const style=fig.style
+  const original=style.colors[paint.index]===fig.defaults.colors[paint.index]
+  const hex=original && paint.original ? paint.original : colorMix(style.colors[paint.index],paint.tone)
+  const fade=style.transparency[paint.index]
+  const alpha=Math.round(255*(1-fade/100)).toString(16).padStart(2,"0")
+  return fade?hex+alpha:hex
+}
 function makeSVG(fig){
   const style=fig.style
   fig.paperRect.setAttribute("fill",style.paperColor)
   fig.elbows.forEach(({path,points},i)=>path.setAttribute("d",style.bend===3?fig.untouched[i]:elbowPath(points,style.bend)))
   for(const paint of fig.paints){
-    const original=style.colors[paint.index]===fig.defaults.colors[paint.index]
-    const hex=original && paint.original ? paint.original : colorMix(style.colors[paint.index],paint.tone)
-    const fade=style.transparency[paint.index]
-    const alpha=Math.round(255*(1-fade/100)).toString(16).padStart(2,"0")
-    paint.item.setAttribute(paint.attr,fade?hex+alpha:hex)
+    paint.item.setAttribute(paint.attr,paintColor(fig,paint))
+  }
+  for(const {item,parts} of fig.cssPaints){
+    item.textContent=parts.map(part=>typeof part==="string"?part:paintColor(fig,part)).join("")
   }
   for(const {item,original} of fig.letters){
     if(style.ink) item.setAttribute("fill",style.ink)

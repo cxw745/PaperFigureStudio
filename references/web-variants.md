@@ -1,0 +1,10 @@
+# Web design references for scientific figures
+
+Start only after saving the academic original. Use a fresh search for each manuscript. This step changes the presentation of a paper figure. Keep any website redesign separate.
+
+1. Identify which visual problem could benefit from a different treatment, such as following a trajectory through a dense graph or distinguishing competing outcomes. Keep the figure's message and intended print width fixed.
+2. Visit [MUUUUU](https://muuuuu.org/zh/). Select an appropriate site type, then look for relevant fields, visual styles, palettes and interactions. Inspect actual previews. For the default pair, choose two distinct approaches. For a larger set, plan a range of readable treatments and vary more than hue. Cite the inspected pages. When the author asks to approve references, do that before applying the styles.
+3. Freeze scientific invariants in a short note. Include the data, axes, labels, conditions, computation, branch directions, relative magnitudes and output. Preserve the meaning of shapes, color roles and lines. Keep the same language. No inherited color scheme or reference list from another project.
+4. Start every alternative from the saved first source. Adopt a few relevant conventions per treatment, such as type hierarchy, whitespace, line weight, silhouettes, grouping, alignment or annotation style. Use interaction ideas only when a static cue in print communicates the same idea. Never copy screenshots, branded assets, menus or promotional text into the drawing. Keep each style coherent. Give it a short descriptive name.
+5. Compare the actual render of each variant against the first at manuscript width and in grayscale. Verify that all results and claims match, that labels fit and that the figure remains legible without color. Document each source URL, the visual idea used and what changed. Keep the original source and each variant editable.
+6. Hand the complete set to the viewer as one revision. A separately requested unassisted control stays outside the set. The number of scientific references is independent of the number of variants.

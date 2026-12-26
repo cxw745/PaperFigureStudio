@@ -1,0 +1,92 @@
+{
+  "svg": "style-b.svg",
+  "width": 972,
+  "height": 600,
+  "caption": "OMAC uses the performance of the whole multi-agent system to refine one agent or controller at a time. The Semantic Initializer and Contrastive Comparator are language models. In this schematic programmer example, the team’s training Pass@1 ranks three candidate prompts. Each parent is sampled randomly from its group (top and bottom halves rounded down). The new prompt must be evaluated before selection. Joint optimization alternates the selected functional (Fun) and structural (Str) dimensions, retaining the best candidate after each search.",
+  "accent": 1,
+  "roles": [
+    {
+      "name": "Labels and edges",
+      "color": "#211E36",
+      "tones": {
+        "#211E36": 100,
+        "#EBEAF1": 10
+      }
+    },
+    {
+      "name": "Agent prompts",
+      "color": "#4230BA",
+      "tones": {
+        "#4230BA": 100,
+        "#E5E3FF": 10
+      }
+    },
+    {
+      "name": "Controllers",
+      "color": "#A01965",
+      "tones": {
+        "#A01965": 100,
+        "#FCE2F0": 10
+      }
+    },
+    {
+      "name": "Positive parent",
+      "color": "#006D64",
+      "tones": {
+        "#006D64": 100,
+        "#CCF8EF": 10
+      }
+    },
+    {
+      "name": "Negative parent",
+      "color": "#B33714",
+      "tones": {
+        "#B33714": 100,
+        "#FFE1D4": 10
+      }
+    },
+    {
+      "name": "Team background",
+      "color": "#171629"
+    }
+  ],
+  "panels": [
+    {
+      "name": "Targets",
+      "role": 2,
+      "box": [
+        3,
+        2,
+        966,
+        158
+      ]
+    },
+    {
+      "name": "Training",
+      "role": 1,
+      "box": [
+        3,
+        170,
+        966,
+        293
+      ]
+    },
+    {
+      "name": "Joint optimization",
+      "role": 0,
+      "box": [
+        3,
+        470,
+        966,
+        127
+      ]
+    }
+  ],
+  "elbows": [],
+  "title": "OMAC · Orbit",
+  "note": "Funtech-inspired labels and a curved return highlight prompt reuse.",
+  "zh": {
+    "label": "环形回路",
+    "note": "借鉴 Funtech，用弧线标出新提示词回到团队评测的路径。"
+  }
+}

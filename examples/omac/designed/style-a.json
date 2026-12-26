@@ -1,0 +1,98 @@
+{
+  "svg": "style-a.svg",
+  "width": 972,
+  "height": 600,
+  "caption": "OMAC uses the performance of the whole multi-agent system to refine one agent or controller at a time. The Semantic Initializer and Contrastive Comparator are language models. In this schematic programmer example, the team’s training Pass@1 ranks three candidate prompts. Each parent is sampled randomly from its group (top and bottom halves rounded down). The new prompt must be evaluated before selection. Joint optimization alternates the selected functional (Fun) and structural (Str) dimensions, retaining the best candidate after each search.",
+  "accent": 1,
+  "roles": [
+    {
+      "name": "Labels and edges",
+      "color": "#1F3237",
+      "tones": {
+        "#1F3237": 100,
+        "#E6EEEF": 10
+      }
+    },
+    {
+      "name": "Agent prompts",
+      "color": "#115568",
+      "tones": {
+        "#115568": 100,
+        "#CDE6EA": 10
+      }
+    },
+    {
+      "name": "Controllers",
+      "color": "#814732",
+      "tones": {
+        "#814732": 100,
+        "#F3E5D6": 10
+      }
+    },
+    {
+      "name": "Positive parent",
+      "color": "#0B6453",
+      "tones": {
+        "#0B6453": 100,
+        "#DAF1E8": 10
+      }
+    },
+    {
+      "name": "Negative parent",
+      "color": "#973F20",
+      "tones": {
+        "#973F20": 100,
+        "#FFE7DA": 10
+      }
+    }
+  ],
+  "panels": [
+    {
+      "name": "Trials",
+      "role": 2,
+      "box": [
+        5,
+        4,
+        650,
+        292
+      ]
+    },
+    {
+      "name": "Comparison",
+      "role": 1,
+      "box": [
+        655,
+        4,
+        312,
+        292
+      ]
+    },
+    {
+      "name": "Targets",
+      "role": 0,
+      "box": [
+        5,
+        302,
+        962,
+        160
+      ]
+    },
+    {
+      "name": "Joint optimization",
+      "role": 0,
+      "box": [
+        5,
+        470,
+        962,
+        128
+      ]
+    }
+  ],
+  "elbows": [],
+  "title": "OMAC · Split field",
+  "note": "Fitlab-inspired fields separate trials from comparison.",
+  "zh": {
+    "label": "双色分区",
+    "note": "借鉴 Fitlab，用沙色与海蓝区分试验和比较。"
+  }
+}

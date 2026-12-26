@@ -1,0 +1,23 @@
+{
+  "title":"Direct drawing · refinement",
+  "note":"Follow a prompt pair through team evaluation and alternate one dimension at a time.",
+  "zh":{"label":"直接版精修","note":"用字母跟踪提示词的评分与回流，按轮次展示两个维度如何交替优化。"},
+  "svg":"refined.svg",
+  "width":972,"height":684,
+  "caption":"OMAC uses training scores from the full team to refine one agent or controller at a time, comparing randomly sampled prompts A and D from the upper and lower groups to propose E, which undergoes the same evaluation before the pool expands. Joint optimization alternates dimensions and keeps the best prompt after each search. Candidate identities, team diagrams and score bars are schematic.",
+  "roles":[
+    {"name":"Agent prompts and LLM actors","color":"#175794","tones":{"#175794":100,"#daeafd":16,"#e4effc":11}},
+    {"name":"Structure and upper group","color":"#006956","tones":{"#006956":100,"#e2f4ef":10}},
+    {"name":"Lower group","color":"#ae590f","tones":{"#ae590f":100,"#804007":100}},
+    {"name":"New proposal and feedback","color":"#79489a"},
+    {"name":"Text and connections","color":"#1d3143","tones":{"#1d3143":100,"#293e52":95,"#526e86":77,"#8f9fae":50,"#becbd3":30}}
+  ],
+  "panels":[
+    {"name":"Agent functionality","role":0,"box":[8,2,372,143]},
+    {"name":"Collaboration structure","role":1,"box":[394,2,570,143]},
+    {"name":"Single-dimension search","role":3,"box":[8,158,956,298]},
+    {"name":"Joint optimization","role":0,"box":[8,468,956,155]},
+    {"name":"Inference","role":4,"box":[8,636,956,45]}
+  ],
+  "accent":3
+}

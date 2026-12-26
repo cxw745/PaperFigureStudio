@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.75in" height="4.687500in" viewBox="0 0 972 675">
+  <title>OMAC · optimizing multi-agent collaboration</title>
+  <desc>OMAC uses the whole team’s training score to refine one agent or controller at a time. In this schematic code example, the Semantic Initializer proposes programmer prompts A–C. The Contrastive Comparator receives one random prompt from each of the top and bottom halves (rounded down) ranked by training Pass@1. Its proposal D joins the collection for evaluation by the same team, with no guaranteed improvement. Joint search alternates the selected dimensions, here agent functionality (Fun) and collaboration structure (Str), retaining the best candidate at each switch.</desc>
+  <g id="targets">
+    <text x="187" y="26" fill="#165693" font-family="Times New Roman, Times, serif" font-size="23" font-weight="700" text-anchor="middle">Agent functionality</text>
+    <text x="675" y="26" fill="#664592" font-family="Times New Roman, Times, serif" font-size="23" font-weight="700" text-anchor="middle">Collaboration structure  ·  LLM controllers</text>
+    <path d="M14 37H362" fill="none" stroke="#165693" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M386 37H958" fill="none" stroke="#664592" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="50" cy="78" r="18" fill="#EDF2F6" stroke="#20344A" stroke-width="2.2" />
+    <path d="M44 73l-6 5 6 5M56 73l6 5 -6 5M52 69l-4 18" fill="none" stroke="#20344A" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M77 78L103.0 78.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(111 78) rotate(0.0)" />
+    <circle cx="138" cy="78" r="18" fill="#E3EFFA" stroke="#165693" stroke-width="2.2" />
+    <path d="M132 73l-6 5 6 5M144 73l6 5 -6 5M140 69l-4 18" fill="none" stroke="#165693" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M149 68l15-15 5 5-15 15-8 3Z" fill="#FFFFFF" stroke="#165693" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="250" cy="78" r="18" fill="#EDF2F6" stroke="#20344A" stroke-width="2.2" />
+    <path d="M244 73l-6 5 6 5M256 73l6 5 -6 5M252 69l-4 18" fill="none" stroke="#20344A" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="280" y="86" fill="#165693" font-family="Times New Roman, Times, serif" font-size="25" font-weight="700" text-anchor="middle">+</text>
+    <circle cx="313" cy="78" r="18" fill="#E3EFFA" stroke="#165693" stroke-width="2.2" />
+    <path d="M307 69h12m-10 0v7l-6 10q-1 2 2 2h16q3 0 2-2l-6-10v-7" fill="none" stroke="#165693" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M308 81h10l3 5h-16Z" fill="#165693" stroke="#165693" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="422" cy="67" r="7" fill="#FFFFFF" stroke="#20344A" stroke-width="2" />
+    <circle cx="422" cy="89" r="7" fill="#FFFFFF" stroke="#20344A" stroke-width="2" />
+    <circle cx="442" cy="67" r="7" fill="#FFFFFF" stroke="#20344A" stroke-width="2" />
+    <circle cx="442" cy="89" r="7" fill="#FFFFFF" stroke="#20344A" stroke-width="2" />
+    <circle cx="462" cy="67" r="7" fill="#FFFFFF" stroke="#20344A" stroke-width="2" />
+    <circle cx="462" cy="89" r="7" fill="#FFFFFF" stroke="#20344A" stroke-width="2" />
+    <path d="M480 78L499.0 78.0" fill="none" stroke="#664592" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#664592" transform="translate(507 78) rotate(0.0)" />
+    <circle cx="523" cy="67" r="7" fill="#664592" stroke="#664592" stroke-width="2" stroke-dasharray="none" />
+    <circle cx="523" cy="89" r="7" fill="#664592" stroke="#664592" stroke-width="2" stroke-dasharray="none" />
+    <circle cx="543" cy="67" r="7" fill="#664592" stroke="#664592" stroke-width="2" stroke-dasharray="none" />
+    <circle cx="543" cy="89" r="7" fill="#FFFFFF" stroke="#75899D" stroke-width="2" stroke-dasharray="3 3" />
+    <circle cx="563" cy="67" r="7" fill="#FFFFFF" stroke="#75899D" stroke-width="2" stroke-dasharray="3 3" />
+    <circle cx="563" cy="89" r="7" fill="#664592" stroke="#664592" stroke-width="2" stroke-dasharray="none" />
+    <circle cx="638" cy="57" r="6.6" fill="#664592" stroke="#664592" stroke-width="2" />
+    <circle cx="638" cy="77" r="6.6" fill="#FFFFFF" stroke="#75899D" stroke-width="2" />
+    <circle cx="638" cy="97" r="6.6" fill="#664592" stroke="#664592" stroke-width="2" />
+    <circle cx="675" cy="57" r="6.6" fill="#FFFFFF" stroke="#75899D" stroke-width="2" />
+    <circle cx="675" cy="77" r="6.6" fill="#664592" stroke="#664592" stroke-width="2" />
+    <circle cx="675" cy="97" r="6.6" fill="#664592" stroke="#664592" stroke-width="2" />
+    <circle cx="712" cy="57" r="6.6" fill="#664592" stroke="#664592" stroke-width="2" />
+    <circle cx="712" cy="77" r="6.6" fill="#664592" stroke="#664592" stroke-width="2" />
+    <circle cx="712" cy="97" r="6.6" fill="#FFFFFF" stroke="#75899D" stroke-width="2" />
+    <path d="M624 109L723.0 109.0" fill="none" stroke="#75899D" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-7 -3.64v7.28Z" fill="#75899D" transform="translate(729 109) rotate(0.0)" />
+    <circle cx="817" cy="59" r="9" fill="#F1EAF9" stroke="#664592" stroke-width="2" />
+    <circle cx="911" cy="59" r="9" fill="#F1EAF9" stroke="#664592" stroke-width="2" />
+    <path d="M830 59L889.0 59.0" fill="none" stroke="#664592" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#664592" transform="translate(897 59) rotate(0.0)" />
+    <circle cx="817" cy="96" r="9" fill="#F1EAF9" stroke="#664592" stroke-width="2" />
+    <circle cx="911" cy="96" r="9" fill="#F1EAF9" stroke="#664592" stroke-width="2" />
+    <path d="M830 96L889.0 96.0" fill="none" stroke="#664592" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#664592" transform="translate(897 96) rotate(0.0)" />
+    <path d="M830 62L889.7394998529494 89.64066411106616" fill="none" stroke="#664592" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#664592" transform="translate(897 93) rotate(24.8293465881496)" />
+    <text x="94" y="128" fill="#165693" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">Fun-1</text>
+    <text x="94" y="150" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Edit an agent</text>
+    <text x="280" y="128" fill="#165693" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">Fun-2</text>
+    <text x="280" y="150" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Add an agent</text>
+    <text x="491" y="128" fill="#664592" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">Str-1</text>
+    <text x="491" y="150" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Choose the team</text>
+    <text x="681" y="128" fill="#664592" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">Str-2</text>
+    <text x="681" y="150" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Pick agents per step</text>
+    <text x="864" y="128" fill="#664592" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">Str-3</text>
+    <text x="864" y="150" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Route messages</text>
+  </g>
+  <g id="training">
+    <path d="M12 166H960" fill="none" stroke="#75899D" stroke-width="1.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="17" y="195" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="24" font-weight="700" text-anchor="start">Single-dimension optimization</text>
+    <text x="950" y="194" fill="#165693" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="end" class="explanation">Illustrative Fun-1 trial  ·  Only the programmer prompt varies</text>
+    <text x="150" y="228" fill="#165693" font-family="Times New Roman, Times, serif" font-size="21" font-weight="700" text-anchor="middle">Semantic Initializer</text>
+    <text x="150" y="251" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Code task + programmer role</text>
+    <text x="464" y="228" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="20.5" font-weight="700" text-anchor="middle">Team evaluation on training data</text>
+    <text x="421" y="251" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Write → test → revise</text>
+    <text x="581" y="251" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Pass@1</text>
+    <text x="812" y="228" fill="#165693" font-family="Times New Roman, Times, serif" font-size="21" font-weight="700" text-anchor="middle">Contrastive Comparator</text>
+    <text x="812" y="251" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Sample a high–low pair at random</text>
+    <rect x="17" y="268" width="267" height="40" fill="#DEF4EC" stroke="none" rx="5" stroke-width="1.6" />
+    <rect x="17" y="268" width="35" height="40" fill="#00695D" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="34" y="295" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="21" font-weight="700" text-anchor="middle">B</text>
+    <text x="64" y="294" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18.5" font-weight="400" text-anchor="start">Write code with comments.</text>
+    <path d="M291 288L312.0 288.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(320 288) rotate(0.0)" />
+    <circle cx="345" cy="288" r="18" fill="#E3EFFA" stroke="#165693" stroke-width="2.2" />
+    <path d="M339 283l-6 5 6 5M351 283l6 5 -6 5M347 279l-4 18" fill="none" stroke="#165693" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M370 288L389.0 288.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(397 288) rotate(0.0)" />
+    <circle cx="421" cy="288" r="18" fill="#EDF2F6" stroke="#20344A" stroke-width="2.2" />
+    <path d="M415 279h12m-10 0v7l-6 10q-1 2 2 2h16q3 0 2-2l-6-10v-7" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M416 291h10l3 5h-16Z" fill="#20344A" stroke="#20344A" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M446 288L465.0 288.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(473 288) rotate(0.0)" />
+    <circle cx="497" cy="288" r="18" fill="#E3EFFA" stroke="#165693" stroke-width="2.2" />
+    <path d="M491 283l-6 5 6 5M503 283l6 5 -6 5M499 279l-4 18" fill="none" stroke="#165693" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="558" y="294" fill="#00695D" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">High</text>
+    <circle cx="607" cy="288" r="14" fill="#DEF4EC" stroke="#00695D" stroke-width="2" />
+    <text x="607" y="295" fill="#00695D" font-family="Times New Roman, Times, serif" font-size="23" font-weight="700" text-anchor="middle">+</text>
+    <path d="M627 288L663.9101964483053 307.2939663252505" fill="none" stroke="#00695D" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#00695D" transform="translate(671 311) rotate(27.59729586864372)" />
+    <rect x="17" y="316" width="267" height="40" fill="#EDF2F6" stroke="none" rx="5" stroke-width="1.6" />
+    <rect x="17" y="316" width="35" height="40" fill="#20344A" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="34" y="343" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="21" font-weight="700" text-anchor="middle">C</text>
+    <text x="64" y="342" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18.5" font-weight="400" text-anchor="start">Use clear names.</text>
+    <path d="M291 336L312.0 336.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(320 336) rotate(0.0)" />
+    <circle cx="345" cy="336" r="18" fill="#E3EFFA" stroke="#165693" stroke-width="2.2" />
+    <path d="M339 331l-6 5 6 5M351 331l6 5 -6 5M347 327l-4 18" fill="none" stroke="#165693" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M370 336L389.0 336.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(397 336) rotate(0.0)" />
+    <circle cx="421" cy="336" r="18" fill="#EDF2F6" stroke="#20344A" stroke-width="2.2" />
+    <path d="M415 327h12m-10 0v7l-6 10q-1 2 2 2h16q3 0 2-2l-6-10v-7" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M416 339h10l3 5h-16Z" fill="#20344A" stroke="#20344A" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M446 336L465.0 336.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(473 336) rotate(0.0)" />
+    <circle cx="497" cy="336" r="18" fill="#E3EFFA" stroke="#165693" stroke-width="2.2" />
+    <path d="M491 331l-6 5 6 5M503 331l6 5 -6 5M499 327l-4 18" fill="none" stroke="#165693" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="558" y="342" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">Mid</text>
+    <rect x="17" y="364" width="267" height="40" fill="#FCEAE3" stroke="none" rx="5" stroke-width="1.6" />
+    <rect x="17" y="364" width="35" height="40" fill="#A43D21" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="34" y="391" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="21" font-weight="700" text-anchor="middle">A</text>
+    <text x="64" y="390" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18.5" font-weight="400" text-anchor="start">Write code.</text>
+    <path d="M291 384L312.0 384.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(320 384) rotate(0.0)" />
+    <circle cx="345" cy="384" r="18" fill="#E3EFFA" stroke="#165693" stroke-width="2.2" />
+    <path d="M339 379l-6 5 6 5M351 379l6 5 -6 5M347 375l-4 18" fill="none" stroke="#165693" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M370 384L389.0 384.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(397 384) rotate(0.0)" />
+    <circle cx="421" cy="384" r="18" fill="#EDF2F6" stroke="#20344A" stroke-width="2.2" />
+    <path d="M415 375h12m-10 0v7l-6 10q-1 2 2 2h16q3 0 2-2l-6-10v-7" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M416 387h10l3 5h-16Z" fill="#20344A" stroke="#20344A" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M446 384L465.0 384.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(473 384) rotate(0.0)" />
+    <circle cx="497" cy="384" r="18" fill="#E3EFFA" stroke="#165693" stroke-width="2.2" />
+    <path d="M491 379l-6 5 6 5M503 379l6 5 -6 5M499 375l-4 18" fill="none" stroke="#165693" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="558" y="390" fill="#A43D21" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">Low</text>
+    <circle cx="607" cy="384" r="14" fill="#FCEAE3" stroke="#A43D21" stroke-width="2" />
+    <text x="607" y="391" fill="#A43D21" font-family="Times New Roman, Times, serif" font-size="23" font-weight="700" text-anchor="middle">−</text>
+    <path d="M627 384L663.9101964483053 364.7060336747495" fill="none" stroke="#A43D21" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#A43D21" transform="translate(671 361) rotate(-27.59729586864372)" />
+  </g>
+  <g id="contrast">
+    <rect x="678" y="272" width="275" height="126" fill="#E3EFFA" stroke="none" rx="8" stroke-width="1.6" />
+    <text x="815" y="300" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18.5" font-weight="700" text-anchor="middle">Only B asks for comments.</text>
+    <text x="815" y="324" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle" class="explanation">Could they clarify the logic?</text>
+    <path d="M815 332L815.0 340.0" fill="none" stroke="#165693" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#165693" transform="translate(815 348) rotate(90.0)" />
+    <text x="815" y="376" fill="#165693" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">Ask for stepwise comments</text>
+    <path d="M815 403V420Q815 429 806 429H43Q34 429 34 438V451" fill="none" stroke="#165693" stroke-width="2.4" stroke-dasharray="7 5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#165693" transform="translate(34 459) rotate(90)" />
+    <rect x="317" y="410" width="321" height="36" fill="#FFFFFF" stroke="none" rx="0" stroke-width="1.6" />
+    <text x="477" y="435" fill="#165693" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">New candidate for the same team</text>
+  </g>
+  <g id="new-trial">
+    <rect x="17" y="458" width="267" height="54" fill="#E3EFFA" stroke="none" rx="5" stroke-width="1.6" />
+    <rect x="17" y="458" width="35" height="54" fill="#165693" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="34" y="492" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="21" font-weight="700" text-anchor="middle">D</text>
+    <text x="64" y="479" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18.5" font-weight="400" text-anchor="start">Explain each step</text>
+    <path d="M291 485L312.0 485.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(320 485) rotate(0.0)" />
+    <circle cx="345" cy="485" r="18" fill="#E3EFFA" stroke="#165693" stroke-width="2.2" />
+    <path d="M339 480l-6 5 6 5M351 480l6 5 -6 5M347 476l-4 18" fill="none" stroke="#165693" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M370 485L389.0 485.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(397 485) rotate(0.0)" />
+    <circle cx="421" cy="485" r="18" fill="#EDF2F6" stroke="#20344A" stroke-width="2.2" />
+    <path d="M415 476h12m-10 0v7l-6 10q-1 2 2 2h16q3 0 2-2l-6-10v-7" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M416 488h10l3 5h-16Z" fill="#20344A" stroke="#20344A" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M446 485L465.0 485.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(473 485) rotate(0.0)" />
+    <circle cx="497" cy="485" r="18" fill="#E3EFFA" stroke="#165693" stroke-width="2.2" />
+    <path d="M491 480l-6 5 6 5M503 480l6 5 -6 5M499 476l-4 18" fill="none" stroke="#165693" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="558" y="491" fill="#165693" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">?</text>
+    <text x="64" y="502" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18.5" font-weight="400" text-anchor="start">in code comments.</text>
+    <path d="M584 485L687.0 485.0" fill="none" stroke="#165693" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#165693" transform="translate(695 485) rotate(0.0)" />
+    <text x="640" y="475" fill="#165693" font-family="Times New Roman, Times, serif" font-size="18" font-weight="700" text-anchor="middle">Score D</text>
+    <circle cx="743" cy="485" r="15" fill="#A43D21" stroke="none" stroke-width="2" />
+    <text x="743" y="491" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="18" font-weight="700" text-anchor="middle">A</text>
+    <circle cx="787" cy="485" r="15" fill="#00695D" stroke="none" stroke-width="2" />
+    <text x="787" y="491" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="18" font-weight="700" text-anchor="middle">B</text>
+    <circle cx="831" cy="485" r="15" fill="#20344A" stroke="none" stroke-width="2" />
+    <text x="831" y="491" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="18" font-weight="700" text-anchor="middle">C</text>
+    <text x="857.0" y="491" fill="#165693" font-family="Times New Roman, Times, serif" font-size="20" font-weight="700" text-anchor="middle">+</text>
+    <circle cx="884" cy="485" r="15" fill="#165693" stroke="none" stroke-width="2" />
+    <text x="884" y="491" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="18" font-weight="700" text-anchor="middle">D</text>
+    <text x="812" y="525" fill="#165693" font-family="Times New Roman, Times, serif" font-size="18.5" font-weight="700" text-anchor="middle">Re-rank and sample again</text>
+  </g>
+  <g id="joint" transform="translate(0 75)">
+    <path d="M12 465H960" fill="none" stroke="#75899D" stroke-width="1.4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="17" y="495" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="23" font-weight="700" text-anchor="start">Joint optimization</text>
+    <text x="950" y="494" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="end" class="explanation">Keep the best prompt after each search and switch dimensions.</text>
+    <text x="18" y="536" fill="#165693" font-family="Times New Roman, Times, serif" font-size="18" font-weight="700" text-anchor="start">Fun-1   Programmer</text>
+    <rect x="207" y="514" width="95" height="32" fill="#165693" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="254" y="536" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="17.5" font-weight="700" text-anchor="middle">Optimize</text>
+    <path d="M305 530L319.0 530.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-7 -3.64v7.28Z" fill="#20344A" transform="translate(325 530) rotate(0.0)" />
+    <rect x="328" y="514" width="95" height="32" fill="#EDF2F6" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="375" y="536" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="17.5" font-weight="400" text-anchor="middle">Fixed</text>
+    <path d="M426 530L440.0 530.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-7 -3.64v7.28Z" fill="#20344A" transform="translate(446 530) rotate(0.0)" />
+    <rect x="449" y="514" width="95" height="32" fill="#165693" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="496" y="536" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="17.5" font-weight="700" text-anchor="middle">Optimize</text>
+    <path d="M547 530L561.0 530.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-7 -3.64v7.28Z" fill="#20344A" transform="translate(567 530) rotate(0.0)" />
+    <rect x="570" y="514" width="95" height="32" fill="#EDF2F6" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="617" y="536" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="17.5" font-weight="400" text-anchor="middle">Fixed</text>
+    <text x="18" y="576" fill="#664592" font-family="Times New Roman, Times, serif" font-size="18" font-weight="700" text-anchor="start">Str-1    Team selection</text>
+    <rect x="207" y="554" width="95" height="32" fill="#EDF2F6" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="254" y="576" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="17.5" font-weight="400" text-anchor="middle">Fixed</text>
+    <path d="M305 570L319.0 570.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-7 -3.64v7.28Z" fill="#20344A" transform="translate(325 570) rotate(0.0)" />
+    <rect x="328" y="554" width="95" height="32" fill="#664592" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="375" y="576" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="17.5" font-weight="700" text-anchor="middle">Optimize</text>
+    <path d="M426 570L440.0 570.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-7 -3.64v7.28Z" fill="#20344A" transform="translate(446 570) rotate(0.0)" />
+    <rect x="449" y="554" width="95" height="32" fill="#EDF2F6" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="496" y="576" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="17.5" font-weight="400" text-anchor="middle">Fixed</text>
+    <path d="M547 570L561.0 570.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-7 -3.64v7.28Z" fill="#20344A" transform="translate(567 570) rotate(0.0)" />
+    <rect x="570" y="554" width="95" height="32" fill="#664592" stroke="none" rx="4" stroke-width="1.6" />
+    <text x="617" y="576" fill="#FFFFFF" font-family="Times New Roman, Times, serif" font-size="17.5" font-weight="700" text-anchor="middle">Optimize</text>
+    <path d="M679 514h6v72h-6" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M686 550L713.0 550.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(721 550) rotate(0.0)" />
+    <text x="838" y="530" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="18.5" font-weight="700" text-anchor="middle">Best training configuration</text>
+    <path d="M838 539L838.0 552.0" fill="none" stroke="#20344A" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M0 0L-9 -4.68v9.36Z" fill="#20344A" transform="translate(838 560) rotate(90.0)" />
+    <text x="838" y="582" fill="#20344A" font-family="Times New Roman, Times, serif" font-size="19" font-weight="700" text-anchor="middle">Run on test queries</text>
+  </g>
+</svg>

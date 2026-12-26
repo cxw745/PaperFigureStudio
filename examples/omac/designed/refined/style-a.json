@@ -1,0 +1,98 @@
+{
+  "svg": "style-a.svg",
+  "width": 972,
+  "height": 660,
+  "caption": "OMAC uses the whole team’s training score to refine one agent or controller at a time. In this schematic code example, the Semantic Initializer proposes programmer prompts A–C. The Contrastive Comparator receives one random prompt from each of the top and bottom halves (rounded down) ranked by training Pass@1. Its proposal D joins the collection for evaluation by the same team, with no guaranteed improvement. Joint search alternates the selected dimensions, here agent functionality (Fun) and collaboration structure (Str), retaining the best candidate at each switch.",
+  "accent": 1,
+  "roles": [
+    {
+      "name": "Labels and edges",
+      "color": "#1F3237",
+      "tones": {
+        "#1F3237": 100,
+        "#E6EEEF": 10
+      }
+    },
+    {
+      "name": "Agent prompts",
+      "color": "#115568",
+      "tones": {
+        "#115568": 100,
+        "#CDE6EA": 10
+      }
+    },
+    {
+      "name": "Controllers",
+      "color": "#814732",
+      "tones": {
+        "#814732": 100,
+        "#F3E5D6": 10
+      }
+    },
+    {
+      "name": "Positive parent",
+      "color": "#0B6453",
+      "tones": {
+        "#0B6453": 100,
+        "#DAF1E8": 10
+      }
+    },
+    {
+      "name": "Negative parent",
+      "color": "#973F20",
+      "tones": {
+        "#973F20": 100,
+        "#FFE7DA": 10
+      }
+    }
+  ],
+  "panels": [
+    {
+      "name": "Trials",
+      "role": 2,
+      "box": [
+        5,
+        4,
+        567,
+        345
+      ]
+    },
+    {
+      "name": "Comparator",
+      "role": 1,
+      "box": [
+        572,
+        4,
+        395,
+        345
+      ]
+    },
+    {
+      "name": "Targets",
+      "role": 0,
+      "box": [
+        5,
+        356,
+        962,
+        164
+      ]
+    },
+    {
+      "name": "Joint optimization",
+      "role": 0,
+      "box": [
+        5,
+        525,
+        962,
+        132
+      ]
+    }
+  ],
+  "elbows": [],
+  "title": "OMAC · Split field",
+  "note": "Trace D back to the shared evaluator through the expanded pool.",
+  "zh": {
+    "label": "双色分区 · 修订",
+    "note": "左侧共用团队评测，右侧对比 B 和 A，沿回路追踪新增候选 D。"
+  }
+}

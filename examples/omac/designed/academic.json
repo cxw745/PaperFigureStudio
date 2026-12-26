@@ -1,0 +1,88 @@
+{
+  "svg": "academic.svg",
+  "width": 972,
+  "height": 600,
+  "caption": "OMAC uses the performance of the whole multi-agent system to refine one agent or controller at a time. The Semantic Initializer and Contrastive Comparator are language models. In this schematic programmer example, the team’s training Pass@1 ranks three candidate prompts. Each parent is sampled randomly from its group (top and bottom halves rounded down). The new prompt must be evaluated before selection. Joint optimization alternates the selected functional (Fun) and structural (Str) dimensions, retaining the best candidate after each search.",
+  "accent": 1,
+  "roles": [
+    {
+      "name": "Labels and edges",
+      "color": "#20344A",
+      "tones": {
+        "#20344A": 100,
+        "#EDF2F6": 10
+      }
+    },
+    {
+      "name": "Agent prompts",
+      "color": "#165693",
+      "tones": {
+        "#165693": 100,
+        "#E3EFFA": 10
+      }
+    },
+    {
+      "name": "Controllers",
+      "color": "#664592",
+      "tones": {
+        "#664592": 100,
+        "#F1EAF9": 10
+      }
+    },
+    {
+      "name": "Positive parent",
+      "color": "#00695D",
+      "tones": {
+        "#00695D": 100,
+        "#DEF4EC": 10
+      }
+    },
+    {
+      "name": "Negative parent",
+      "color": "#A43D21",
+      "tones": {
+        "#A43D21": 100,
+        "#FCEAE3": 10
+      }
+    }
+  ],
+  "panels": [
+    {
+      "name": "Targets",
+      "role": 2,
+      "box": [
+        3,
+        2,
+        966,
+        158
+      ]
+    },
+    {
+      "name": "Training",
+      "role": 1,
+      "box": [
+        3,
+        170,
+        966,
+        289
+      ]
+    },
+    {
+      "name": "Joint optimization",
+      "role": 0,
+      "box": [
+        3,
+        470,
+        966,
+        127
+      ]
+    }
+  ],
+  "elbows": [],
+  "title": "OMAC · Team evaluation",
+  "note": "Follow the paired prompts through one team.",
+  "zh": {
+    "label": "学术版",
+    "note": "三次协作对齐展示，按团队成绩选取正负样本。"
+  }
+}

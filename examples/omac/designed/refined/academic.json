@@ -1,0 +1,88 @@
+{
+  "svg": "academic.svg",
+  "width": 972,
+  "height": 675,
+  "caption": "OMAC uses the whole team’s training score to refine one agent or controller at a time. In this schematic code example, the Semantic Initializer proposes programmer prompts A–C. The Contrastive Comparator receives one random prompt from each of the top and bottom halves (rounded down) ranked by training Pass@1. Its proposal D joins the collection for evaluation by the same team, with no guaranteed improvement. Joint search alternates the selected dimensions, here agent functionality (Fun) and collaboration structure (Str), retaining the best candidate at each switch.",
+  "accent": 1,
+  "roles": [
+    {
+      "name": "Labels and edges",
+      "color": "#20344A",
+      "tones": {
+        "#20344A": 100,
+        "#EDF2F6": 10
+      }
+    },
+    {
+      "name": "Agent prompts",
+      "color": "#165693",
+      "tones": {
+        "#165693": 100,
+        "#E3EFFA": 10
+      }
+    },
+    {
+      "name": "Controllers",
+      "color": "#664592",
+      "tones": {
+        "#664592": 100,
+        "#F1EAF9": 10
+      }
+    },
+    {
+      "name": "Positive parent",
+      "color": "#00695D",
+      "tones": {
+        "#00695D": 100,
+        "#DEF4EC": 10
+      }
+    },
+    {
+      "name": "Negative parent",
+      "color": "#A43D21",
+      "tones": {
+        "#A43D21": 100,
+        "#FCEAE3": 10
+      }
+    }
+  ],
+  "panels": [
+    {
+      "name": "Targets",
+      "role": 2,
+      "box": [
+        3,
+        2,
+        966,
+        158
+      ]
+    },
+    {
+      "name": "Training",
+      "role": 1,
+      "box": [
+        3,
+        170,
+        966,
+        365
+      ]
+    },
+    {
+      "name": "Joint optimization",
+      "role": 0,
+      "box": [
+        3,
+        545,
+        966,
+        127
+      ]
+    }
+  ],
+  "elbows": [],
+  "title": "OMAC · Team evaluation",
+  "note": "D receives its own trial and joins A, B and C before resampling.",
+  "zh": {
+    "label": "学术版 · 修订",
+    "note": "单列 D 的团队评测，四个候选一起重新排序后再抽样。"
+  }
+}

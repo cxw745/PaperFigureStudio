@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.75in" height="4.375in" viewBox="0 0 972 630" role="img" aria-labelledby="title desc">
+  <title id="title">OMAC optimizes one dimension of multi-agent collaboration at a time</title>
+  <desc id="desc">An LLM proposes agent or controller designs. Each is scored by running the entire team on training tasks. A second LLM contrasts a positive and a negative candidate to propose a new design. Joint optimization alternates dimensions, retaining the best candidate after each turn.</desc>
+  <defs>
+    <style>
+      text {font:17px Arial, sans-serif;fill:#1d3143}
+      .head {font-weight:bold;font-size:21px}
+      .bold {font-weight:bold}
+      .fun {fill:#175794}
+      .str {fill:#006956}
+      .pair {fill:#804007}
+      .muted {fill:#4a5f73}
+      .flow {fill:none;stroke:#293e52;stroke-width:2;marker-end:url(#arrow)}
+      .rule {fill:none;stroke:#becbd3;stroke-width:1.5}
+      .link {fill:none;stroke:#006956;stroke-width:2.4}
+    </style>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#293e52"/></marker>
+    <g id="agent"><circle r="10" fill="#daeafd" stroke="#175794" stroke-width="2"/></g>
+    <g id="active"><circle r="10" fill="#006956"/></g>
+    <g id="inactive"><circle r="9" fill="white" stroke="#8f9fae" stroke-width="2" stroke-dasharray="4 3"/></g>
+    <g id="page"><rect x="-17" y="-21" width="34" height="42" rx="3" fill="white" stroke="#175794" stroke-width="2"/><path d="M-10 -11h20M-10 -3h20M-10 5h13M-10 13h17" stroke="#175794" stroke-width="2.5"/></g>
+  </defs>
+  <g id="dimensions" text-anchor="middle">
+    <path d="M8 33H380" stroke="#175794" stroke-width="3"/>
+    <path d="M394 33H964" stroke="#006956" stroke-width="3"/>
+    <text x="194" y="23" class="head fun">Agent functionality</text>
+    <text x="679" y="23" class="head str">Collaboration structure · LLM controllers</text>
+    <g transform="translate(101 73)">
+      <use href="#agent" x="-35"/><path d="M-17 0H12" class="flow"/>
+      <circle cx="35" r="15" fill="none" stroke="#175794" stroke-width="2"/>
+      <use href="#agent" x="35"/><circle cx="35" r="5" fill="#175794"/>
+    </g>
+    <g transform="translate(288 73)">
+      <use href="#agent" x="-31"/><use href="#agent" x="-5"/>
+      <circle r="13" cx="30" fill="#175794"/><path d="M23 0h14M30 -7V7" stroke="white" stroke-width="3"/>
+    </g>
+    <g transform="translate(486 73)">
+      <rect x="-56" y="-18" width="83" height="36" rx="18" stroke="#006956" stroke-width="2" fill="#e2f4ef"/>
+      <use href="#active" x="-40"/><use href="#active" x="-14"/><use href="#active" x="12"/><use href="#inactive" x="46"/>
+    </g>
+    <g transform="translate(678 73)">
+      <use href="#active" x="-40" y="-13"/><use href="#inactive" x="-13" y="-13"/>
+      <use href="#active" x="-40" y="13"/><use href="#active" x="-13" y="13"/>
+      <path d="M5 0H24" class="flow"/><use href="#inactive" x="42" y="-13"/><use href="#active" x="42" y="13"/>
+    </g>
+    <g transform="translate(867 73)">
+      <path d="M-35 -14H34M-35 14L34 -14" class="link"/>
+      <path d="M-35 14H34" stroke="#8f9fae" stroke-width="2" stroke-dasharray="5 4"/>
+      <use href="#active" x="-35" y="-14"/><use href="#active" x="-35" y="14"/><use href="#active" x="35" y="-14"/><use href="#inactive" x="35" y="14"/>
+    </g>
+    <g class="dim">
+      <text x="101" y="119" class="bold fun">Fun-1</text><text x="101" y="141">Refine an agent</text>
+      <text x="288" y="119" class="bold fun">Fun-2</text><text x="288" y="141">Add a new agent</text>
+      <text x="486" y="119" class="bold str">Str-1</text><text x="486" y="141">Select the team</text>
+      <text x="678" y="119" class="bold str">Str-2</text><text x="678" y="141">Select agents by step</text>
+      <text x="867" y="119" class="bold str">Str-3</text><text x="867" y="141">Route messages</text>
+    </g>
+  </g>
+  <g id="search">
+    <rect x="8" y="161" width="956" height="43" fill="#edf2f6"/>
+    <text x="22" y="190" class="head">OMAC · Single-dimension search</text>
+    <text x="947" y="189" text-anchor="end">Choose one dimension and hold the others fixed.</text>
+    <g text-anchor="middle">
+      <g id="initialization">
+        <text x="114" y="234" class="bold fun">Semantic Initializer</text>
+        <text x="114" y="258">Task + current system</text>
+        <use href="#page" x="79" y="306"/><use href="#page" x="113" y="300"/><use href="#page" x="147" y="294"/>
+        <text x="114" y="354">An LLM drafts diverse</text>
+        <text x="114" y="377">candidate prompts.</text>
+      </g>
+      <path d="M189 300H264" class="flow"/>
+      <g id="evaluation">
+        <text x="342" y="234" class="bold">Team evaluation</text>
+        <text x="342" y="258">Training tasks</text>
+        <path d="M294 282L342 282L390 300L342 318L294 318L342 282M294 282L342 318" stroke="#526e86" stroke-width="2" fill="none"/>
+        <use href="#agent" x="294" y="282"/><use href="#agent" x="294" y="318"/>
+        <use href="#agent" x="342" y="318"/><use href="#agent" x="390" y="300"/>
+        <circle cx="342" cy="282" r="11" fill="#175794"/>
+        <text x="342" y="354">Run the full system</text>
+        <text x="342" y="377">with each candidate.</text>
+      </g>
+      <path d="M416 300H476" class="flow"/>
+      <g id="sampling">
+        <text x="571" y="234" class="bold">Ranked pool</text>
+        <text x="571" y="258">Team scores</text>
+        <path d="M492 279H589M492 293H567" stroke="#006956" stroke-width="9"/>
+        <path d="M492 307H544M492 321H525" stroke="#ae590f" stroke-width="9"/>
+        <text x="630" y="292" class="str bold">Top</text>
+        <text x="630" y="320" class="pair bold">Bottom</text>
+        <text x="571" y="354">Randomly sample one</text>
+        <text x="571" y="377">from each group.</text>
+      </g>
+      <path d="M673 286H758M673 314H758" class="flow"/>
+      <g id="refinement">
+        <text x="849" y="234" class="bold fun">Contrastive Comparator</text>
+        <text x="849" y="258">Prompt pair</text>
+        <text x="773" y="292" text-anchor="start" class="str bold">+ Positive</text>
+        <text x="773" y="320" text-anchor="start" class="pair bold">− Negative</text>
+        <path d="M866 286L894 300L866 314" stroke="#526e86" stroke-width="2" fill="none"/>
+        <use href="#page" x="916" y="300"/>
+        <text x="849" y="354">An LLM uses the gap</text>
+        <text x="849" y="377">to draft a new prompt.</text>
+      </g>
+      <path d="M849 388V414H342V389" class="flow"/>
+      <rect x="427" y="400" width="338" height="28" fill="white"/>
+      <text x="596" y="420" class="bold fun">Score the prompt and expand the pool</text>
+    </g>
+  </g>
+  <g id="schedule">
+    <path d="M8 444H964" class="rule"/>
+    <text x="18" y="476" class="head">Joint optimization</text>
+    <text x="231" y="475">After each search, keep the best candidate and switch dimensions.</text>
+    <g text-anchor="middle">
+      <text x="119" y="525" class="bold">Example</text>
+      <text x="119" y="550">Two dimensions</text>
+      <rect x="225" y="495" width="207" height="69" rx="6" fill="#e4effc"/>
+      <text x="328" y="523" class="bold fun">Optimize Fun-1</text>
+      <text x="328" y="547">Str-1 fixed</text>
+      <path d="M439 529H474" class="flow"/>
+      <rect x="482" y="495" width="207" height="69" rx="6" fill="#e2f4ef"/>
+      <text x="585" y="523" class="bold str">Optimize Str-1</text>
+      <text x="585" y="547">Best Fun-1 fixed</text>
+      <path d="M696 529H731" class="flow"/>
+      <text x="845" y="523" class="bold">Repeat until the</text><text x="845" y="547">iteration limit</text>
+    </g>
+    <rect x="8" y="581" width="956" height="45" fill="#edf2f6"/>
+    <text x="20" y="611" class="head">Inference</text>
+    <text x="157" y="610">Run the configuration with the highest training score on the test set.</text>
+  </g>
+</svg>

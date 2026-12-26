@@ -47,12 +47,25 @@ function localizePage(){
   document.documentElement.lang=say("en","zh-CN")
   get("language").value=language
   const buttons={
+    requestVariants:["Next round","下轮稿数"],requestTitle:["How many new styles?","新增几种风格"],
+    closeRequest:["Close","关闭"],copyRequest:["Copy request for agent","复制给 Agent"],
+    requestHelp:["Choose how many new website styles to add. Each adds a draft and a refinement. Send the request to your agent. This page stays offline.","选新增风格数。每种风格增加初稿和优化稿两张。把要求发给 Agent，网页不会联网生成。"],
+    byGuide:["Draft vs. refined","优化前后"],
+    byControl:["Direct vs. skill","直接版对比"],byVariant:["Within round","同轮对比"],
     compare:["Before & after","前后对比"],closeCompare:["Close","关闭"],svgSave:["Save SVG","下载 SVG"],
     byVersion:["Versions","版本对比"],byStyle:["Original vs. styled","配色前后"],
     save:["Export PNG","导出批注 PNG"],undo:["Undo","撤销"],redo:["Redo","重做"],
     colors:["Colors","配色"],layout:["Style","样式"],background:["Background","底色"],comments:["Notes","批注"],noteTitle:["Feedback","修改意见"]
   }
   for(const [id,words] of Object.entries(buttons)) get(id).textContent=say(...words)
+  for(const [id,en,zh] of [["previousVariant","Previous variant (←)","上一稿（←）"],["nextVariant","Next variant (→)","下一稿（→）"],["requestedCount","Custom count","自定义稿数"],["requestText","Request for agent","发给 Agent 的要求"]]){
+    get(id).title=say(en,zh)
+    get(id).setAttribute("aria-label",say(en,zh))
+  }
+  for(const [target,source] of [["pairPrev","previousVariant"],["pairNext","nextVariant"]]){
+    get(target).title=get(source).title
+    get(target).setAttribute("aria-label",get(source).title)
+  }
   for(const btn of get("modes").children) btn.textContent=btn.textContent[0]+" "+toolName(btn.dataset.mode)
   for(const [id,en,zh] of [["tabs","Figures","选择图稿"],["versions","Version","选择版本"],["plus","Zoom in","放大"],["minus","Zoom out","缩小"],["language","Language","语言"]]){
     get(id).setAttribute("aria-label",say(en,zh))
@@ -74,9 +87,10 @@ function localizeFigure(fig,entry){
   const translated=source.translations?.[language]
   const title=entry.translations?.[language]
   fig.labels={label:title?.label??entry.label,note:title?.note??entry.note}
-  fig.name=fig.labels.label+" · v"+entry.version
+  fig.name=fig.labels.label+" · "+drawingID(entry)
   fig.caption=translated?.caption??source.caption
-  if(!source.svg) return
+  // 单语图仅更新界面标题，保留已绑定到 SVG 元素的分区和连线。
+  if(!source.svg || !source.translations) return
   fig.svg=translated?.svg??source.svg
   fig.roles=structuredClone(translated?.roles??source.roles)
   fig.panels=structuredClone(translated?.panels??source.panels)

@@ -1,4 +1,5 @@
 import os
+import json
 import re
 from pathlib import Path
 import subprocess
@@ -49,7 +50,7 @@ def check(browser, folder):
     english(page)
     canvas.click()
     english(page)
-    page.locator("textarea").fill("Keep the retrieval step")
+    page.locator("#notes textarea").fill("Keep the retrieval step")
     page.locator("#colors").click()
     page.get_by_role("button", name="Half", exact=True).click()
     run(folder, "add", "examples/mixture-v1.json", "--figure", "2", "--note", "First draft")
@@ -65,7 +66,7 @@ def check(browser, folder):
     assert page.locator("#tabs button").count() == 2
     assert page.locator("#versions option").count() == 2
     assert page.get_by_label("Transparency", exact=True).input_value() == "0"
-    assert page.locator("textarea").count() == 0
+    assert page.locator("#notes textarea").count() == 0
     page.locator("#versions").select_option(index=1)
     page.get_by_text("First draft", exact=True).wait_for()
     assert canvas.get_attribute("height") != "756"
@@ -109,11 +110,11 @@ def check(browser, folder):
     page.locator("#figureName").get_by_text("文档证据聚合").wait_for()
     page.locator("#tabs button").first.click()
     page.locator("#figureName").get_by_text("检索过程").wait_for()
-    assert page.locator("textarea").input_value() == "Keep the retrieval step"
+    assert page.locator("#notes textarea").input_value() == "Keep the retrieval step"
     assert page.get_by_label("透明度", exact=True).input_value() == "50"
     page.locator("#language").select_option("en")
     page.locator("#figureName").get_by_text("Retrieval").wait_for()
-    assert page.locator("textarea").input_value() == "Keep the retrieval step"
+    assert page.locator("#notes textarea").input_value() == "Keep the retrieval step"
     assert page.get_by_label("Transparency", exact=True).input_value() == "50"
     english(page)
     with page.expect_download() as download:
@@ -155,10 +156,212 @@ def check_custom(browser, root):
     page.close()
 
 
+def check_english_artwork(browser, folder):
+    run(folder, "add", "examples/omac/designed/academic.json", "--paper", "OMAC", "--label", "Overview")
+    page = browser.new_page()
+    page.set_default_timeout(5000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(error))
+    page.goto((folder / "index.html").as_uri())
+    page.locator("#figureName").get_by_text("学术版").wait_for()
+    page.locator("#language").select_option("en")
+    page.locator("#figureName").get_by_text("Overview").wait_for()
+    page.locator("summary").click()
+    page.get_by_role("button", name="Iris", exact=True).click()
+    page.locator("#save:enabled").wait_for()
+    page.locator("#language").select_option("zh")
+    page.locator("#figureName").get_by_text("学术版").wait_for()
+    with page.expect_download() as download:
+        page.locator("#svgSave").click()
+    root = ET.parse(download.value.path()).getroot()
+    assert "Semantic Initializer" in "".join(root.itertext())
+    assert any(node.get("fill") == "#614a94" for node in root.iter())
+    assert not errors, errors
+    page.close()
+
+
+def check_variants(browser, root):
+    folder = root / "variants"
+    plans = ROOT / "examples"
+    items = sorted(plans.glob("*.json")) + sorted((plans / "omac/designed").glob("*.json"))
+    direct = str(plans / "omac/direct/direct.json")
+    # 用已有图源验证不同数量的导航，不把旧论文样例加入交付目录。
+    manifest = root / "batch.json"
+    manifest.write_text(json.dumps({"variants": [str(path) for path in items[-3:]], "control": direct}))
+    run(folder, "batch", str(manifest))
+    assert "Unchanged" in run(folder, "batch", str(manifest))
+    first_svg = folder / "versions/1/v001/variant-1/figure.svg"
+    original = first_svg.read_bytes()
+    page = browser.new_page(viewport={"width": 1440, "height": 950})
+    page.set_default_timeout(5000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(error))
+    page.goto((folder / "index.html").as_uri())
+
+    def at(position, size):
+        page.locator("#variantCount").get_by_text(f"{position} / {size}", exact=True).wait_for()
+
+    at(1, 4)
+    assert page.locator("#toggleControl").is_hidden()
+    page.locator("#figureName").get_by_text("直接版").wait_for()
+    assert page.locator("#versions option").count() == 1
+    page.locator("#previousVariant").click()
+    at(4, 4)
+    page.locator("#nextVariant").click()
+    at(1, 4)
+    page.locator("canvas").click()
+    note = page.locator("#notes textarea")
+    note.fill("First drawing")
+    page.keyboard.press("ArrowRight")
+    at(1, 4)
+    note.blur()
+    page.keyboard.press("ArrowRight")
+    at(2, 4)
+    assert note.count() == 0
+    page.keyboard.press("ArrowRight")
+    at(3, 4)
+    page.locator("#compare").click()
+    page.locator("#pairViews b").get_by_text("使用 Skill", exact=False).wait_for()
+    page.keyboard.press("ArrowRight")
+    page.locator("#pairCount").get_by_text("3 / 3", exact=True).wait_for()
+    page.locator("#pairViews b").get_by_text("直接绘制", exact=False).wait_for()
+    page.locator("#pairPrev").click()
+    page.locator("#pairCount").get_by_text("2 / 3", exact=True).wait_for()
+    page.locator("#byVariant").click()
+    page.locator("#pairViews b").get_by_text("学术原稿", exact=False).wait_for()
+    page.locator("#closeCompare").click()
+    at(3, 4)
+    page.keyboard.press("ArrowLeft")
+    at(2, 4)
+    page.keyboard.press("ArrowLeft")
+    at(1, 4)
+    assert note.input_value() == "First drawing"
+    page.locator("#requestVariants").click()
+    assert page.locator("#requestedCount").input_value() == "1"
+    assert "共 2 张" in page.locator("#requestText").input_value()
+    page.locator('[data-number="10"]').click()
+    assert "--count 10" in page.locator("#requestText").input_value()
+    page.locator("#requestedCount").fill("0")
+    assert page.locator("#copyRequest").is_disabled()
+    page.locator("#requestedCount").fill("7")
+    assert "--count 7" in page.locator("#requestText").input_value()
+    page.locator("#closeRequest").click()
+    manifest.write_text(json.dumps({"variants": [str(path) for path in items] + [direct]}))
+    previous = (folder / "catalog.js").read_bytes()
+    try:
+        run(folder, "batch", str(manifest))
+    except subprocess.CalledProcessError as error:
+        assert "Expected 3" in error.stderr
+    else:
+        raise AssertionError("A count mismatch must not publish any drawing")
+    assert previous == (folder / "catalog.js").read_bytes()
+    run(folder, "batch", str(manifest), "--count", "10")
+    assert first_svg.read_bytes() == original
+    page.reload()
+    at(1, 10)
+    for i in range(2, 11):
+        page.keyboard.press("ArrowRight")
+        at(i, 10)
+    page.locator("#language").select_option("en")
+    page.locator("#figureName").get_by_text("Direct drawing").wait_for()
+    page.locator("#requestVariants").click()
+    assert page.locator("#requestedCount").input_value() == "7"
+    page.locator("#closeRequest").click()
+    page.locator("#compare").click()
+    page.locator("#byVersion").click()
+    page.locator("#pairViews b").get_by_text("BEFORE", exact=False).wait_for()
+    page.locator("#closeCompare").click()
+    page.locator("#versions").select_option(index=1)
+    at(1, 4)
+    assert note.input_value() == "First drawing"
+    assert len(list(folder.rglob("*.html"))) == 1
+    assert not errors, errors
+    page.close()
+
+
+def check_pairs(browser, root):
+    folder = root / "pairs"
+    example = ROOT / "examples/omac"
+    errors = []
+    page = browser.new_page(viewport={"width": 1440, "height": 930})
+    page.set_default_timeout(5500)
+    page.on("pageerror", lambda error: errors.append(error))
+    run(folder, "batch", "examples/omac/pairs.json")
+    page.goto((folder / "index.html").as_uri())
+
+    def slot(i, stage):
+        page.locator("#variantCount").get_by_text(f"{i} / 4", exact=True).wait_for()
+        page.locator("#figureName").get_by_text(stage, exact=False).wait_for()
+
+    slot(1, "直接版 · 初稿")
+    for stage in ["初稿", "优化稿"]:
+        for i in range(1, 5):
+            slot(i, stage)
+            assert page.locator("#notes textarea").count() == 0
+            page.locator("canvas").click()
+            note = page.locator("#notes textarea")
+            note.fill(stage + str(i))
+            note.blur()
+            page.keyboard.press("ArrowRight")
+        slot(1, stage)
+        page.locator("#toggleControl").click()
+    slot(1, "初稿")
+    page.keyboard.press("ArrowLeft")
+    slot(4, "初稿")
+    page.locator("#toggleControl").click()
+    slot(4, "优化稿")
+    assert page.locator("#notes textarea").input_value() == "优化稿4"
+    page.locator("#compare").click()
+    for i in [4, 1, 2, 3]:
+        page.locator("#pairCount").get_by_text(f"{i} / 4").wait_for()
+        labels = page.locator("#pairViews b").all_text_contents()
+        assert "初稿" in labels[0] and "优化稿" in labels[1]
+        page.keyboard.press("ArrowRight")
+    page.locator("#closeCompare").click()
+    page.locator("#language").select_option("en")
+    slot(4, "Variant 3 · Refined")
+    page.locator("#requestVariants").click()
+    assert "2 drawings" in page.locator("#requestText").input_value()
+    page.locator("#closeRequest").click()
+
+    # 用同一篇论文的图源核对单稿修订、指定来源对照、追加风格与旧记录。
+    folder = root / "edits"
+    manifest = root / "drawing.json"
+    pairs = json.loads((example / "pairs.json").read_text())["pairs"]
+    for pair in pairs:
+        for key in ["draft","refined"]:
+            pair[key] = str(example / pair[key])
+    manifest.write_text(json.dumps({"pairs": pairs[:2]}))
+    run(folder, "batch", str(manifest), "--count", "1")
+    manifest.write_text(json.dumps({"mode":"styles","pairs":pairs[2:3]}))
+    run(folder, "batch", str(manifest))
+    page.goto((folder / "index.html").as_uri())
+    page.locator("#figureName").get_by_text("新风格 1 · 初稿").wait_for()
+    page.locator("#toggleControl").click()
+    page.locator("#figureName").get_by_text("新风格 1 · 优化稿").wait_for()
+    assert page.locator("#variantNav").is_hidden()
+    catalog = json.loads((folder / "catalog.js").read_text().split(" = ",1)[1])
+    source = catalog["entries"][0]["alternatives"][1]
+    run(folder, "add", pairs[1]["refined"], "--from",source["uid"],"--label","Edited")
+    page.reload()
+    page.locator("#figureName").get_by_text("学术版").wait_for()
+    assert page.locator("#versions option").count()==3
+    assert page.locator("#toggleControl").is_hidden()
+    assert page.locator("#variantNav").is_hidden()
+    page.locator("#compare").click()
+    page.locator("#pairViews b").get_by_text("v1 · 方案 1 · 初稿").wait_for()
+    assert len(list((folder/"versions/1/v003").rglob("figure.svg")))==1
+    assert not errors, errors
+    page.close()
+
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir=WORK) as directory, sync_playwright() as api:
         browser = api.chromium.launch()
         check(browser, Path(directory))
         check_custom(browser, Path(directory))
+        check_english_artwork(browser, Path(directory) / "english-artwork")
+        check_variants(browser, Path(directory))
+        check_pairs(browser, Path(directory))
         browser.close()
-        print("Incremental refresh, version history, presets, saved annotations and exports passed.")
+        print("Gallery, 3/10 variants, four pairs, style and single revisions, annotations and exports passed.")
