@@ -40,6 +40,9 @@ def check(browser, folder):
     entry = folder / "index.html"
     initial = entry.read_bytes()
     page.goto(entry.as_uri())
+    page.locator("#figureName").get_by_text("检索过程").wait_for()
+    assert page.locator("#language").input_value() == "zh"
+    page.locator("#language").select_option("en")
     page.locator("#figureName").get_by_text("Retrieval").wait_for()
     canvas = page.locator("canvas")
     assert page.locator("#language").input_value() == "en"
@@ -78,7 +81,7 @@ def check(browser, folder):
     page.locator(".samples button").first.wait_for()
     assert page.locator(".samples button").count() == 8
     english(page)
-    page.get_by_role("button", name="EDGE · Iris").click()
+    page.get_by_role("button", name="Iris", exact=True).click()
     page.wait_for_function("!document.querySelector('#save').disabled")
     page.locator("#layout").click()
     assert page.locator("#editor .choices button").count() == 12
@@ -120,9 +123,42 @@ def check(browser, folder):
     page.close()
 
 
+def check_custom(browser, root):
+    plans = root / "plans"
+    folder = root / "gallery"
+    subprocess.run(["node", "examples/llada/draw.mjs", str(plans)], cwd=ROOT, check=True)
+    for name in ["direct", "refined"]:
+        run(folder, "add", str(plans / (name + ".json")), "--paper", "LLaDA")
+    version = folder / "versions/1/v002"
+    assert (version / "figure.zh.svg").read_bytes() == (plans / "refined.zh.svg").read_bytes()
+    assert "Unchanged" in run(folder, "add", str(version / "plan.json"))
+    page = browser.new_page()
+    page.set_default_timeout(5000)
+    page.goto((folder / "index.html").as_uri())
+    page.get_by_text("LLaDA · 训练与生成", exact=True).first.wait_for()
+    page.locator("#compare").click()
+    page.locator("#pairViews img").last.wait_for()
+    assert page.locator("#pairViews img").count() == 2
+    page.locator("#closeCompare").click()
+    page.locator("#layout").click()
+    page.get_by_role("button", name="直角", exact=True).click()
+    for lang, phrase in [("zh", "海面湛蓝"), ("en", "The sky is blue")]:
+        page.locator("#language").select_option(lang)
+        with page.expect_download() as download:
+            page.locator("#svgSave").click()
+        doc = ET.parse(download.value.path())
+        assert phrase in "".join(doc.getroot().itertext())
+        assert any(n.get("d", "").startswith("M62,187L") for n in doc.iter())
+    page.reload()
+    page.locator("#figureName").get_by_text("LLaDA · Training and generation").wait_for()
+    assert page.locator("#language").input_value() == "en"
+    page.close()
+
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir=WORK) as directory, sync_playwright() as api:
         browser = api.chromium.launch()
         check(browser, Path(directory))
+        check_custom(browser, Path(directory))
         browser.close()
         print("Incremental refresh, version history, presets, saved annotations and exports passed.")

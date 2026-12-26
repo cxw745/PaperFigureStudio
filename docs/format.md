@@ -41,6 +41,8 @@ For an architecture outside the templates, supply a trusted static SVG with a `v
 
 Pass this configuration to `add`. Match the values to your own SVG.
 
+For a bilingual custom drawing, put the English SVG in `svg`. Add a sibling object such as `"zh":{"svg":"method.zh.svg","label":"方法图","note":"更新箭头","caption":"编码器输出进入决策模块。","roleNames":["编码器","决策"],"panelNames":["编码器","决策"]}`. Both files need the same viewBox, geometry, bound colors and elbow prefixes. Supply names in the original order. The viewer starts in Chinese and falls back to the original file for untranslated figures. Both SVGs travel with the archived plan. See the [LLaDA example](../examples/llada/README.md).
+
 - Width and height set annotation pixels. A role binds source colors to a semantic group. Each tone gives the percentage of the role color mixed with white. If omitted, it binds the base color at 100%. Use different source keys for groups that should be editable independently. An optional `originals` dictionary can override the starting hex of a specific source key.
 - `accent` is the zero-based role index for emphasis. Use `textSelector` for outlined labels only when the selector excludes unrelated shapes. The default targets text and tspan.
 - Optional panels use the SVG viewBox coordinate system. Each box contains x, y, width and height. Keep the background transparent so the controls can paint behind it. An optional `headerHeight` controls the title band. For title variants provide groups with IDs `review-plain`, `review-badges` and `review-lines`.
@@ -51,3 +53,5 @@ Pass this configuration to `add`. Match the values to your own SVG.
 The page loads a local script catalog and the selected snapshot. Keep the folder together and open workspaces only from trusted sources. A stable entry page supports direct file opening without a server. Each new version stores its own SVG and plan or a PNG, plus the browser snapshot. An identical submission with the same label and note as the latest revision is skipped. The catalog is replaced atomically after writing a revision. Use one writer at a time.
 
 To build on an older version, copy the relevant version folder into your working area, edit the copy, then run `add` with the original figure ID. The new version is appended. The old version stays available. Browser drafts live separately in local storage. Back up decisions with the copy and export buttons before moving machines, switching browsers or clearing site data.
+
+Use `node scripts/studio.mjs upgrade --out figures` to back up and update an older viewer in place. From the repository root, `python3 tests/browser.py` exercises browser controls, version storage and bilingual SVGs with Playwright and Chromium.

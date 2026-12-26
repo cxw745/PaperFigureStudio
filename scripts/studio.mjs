@@ -75,7 +75,27 @@ function prepareFile(path){
   for(const colors of Object.values(plan.presets??{})){
     if(colors.length!==plan.roles.length||colors.some(c=>!/^#[\da-f]{6}$/i.test(c))) throw new Error("Check preset colors")
   }
-  return {fig:{...plan,svg},plan:{...plan,svg:"figure.svg"}}
+  const fig={...plan,svg}
+  const archive={...plan,svg:"figure.svg"}
+  if(plan.zh?.svg){
+    const translated=read(resolve(dirname(path),plan.zh.svg))
+    const viewBox=source=>source.match(/\bviewBox=["']([^"']+)["']/)?.[1]
+    if(!viewBox(svg)||viewBox(svg)!==viewBox(translated)) throw new Error("Translated SVG needs the same viewBox")
+    const paints=translated.toLowerCase()
+    for(const color of bound){
+      if(!paints.includes(color)) throw new Error("Missing translated color "+color)
+    }
+    function rename(items=[],names){
+      if(!names) return items
+      if(names.length!==items.length) throw new Error("Check translated component count")
+      return items.map((item,i)=>({...item,name:names[i]}))
+    }
+    fig.translations={zh:{svg:translated,caption:plan.zh.caption,
+      roles:rename(plan.roles,plan.zh.roleNames),panels:rename(plan.panels,plan.zh.panelNames)}}
+    archive.zh={...plan.zh,svg:"figure.zh.svg"}
+    fig.zh=archive.zh
+  }
+  return {fig,plan:archive}
 }
 
 function append(library,{fig,plan}){
@@ -99,6 +119,7 @@ function append(library,{fig,plan}){
   const pending=join(dirname(target),".new-"+uid)
   mkdirSync(pending)
   if(plan) writeFileSync(join(pending,"plan.json"),JSON.stringify(plan,null,2)+"\n")
+  if(plan?.zh?.svg && fig.translations?.zh?.svg) writeFileSync(join(pending,"figure.zh.svg"),fig.translations.zh.svg)
   if(fig.svg) writeFileSync(join(pending,"figure.svg"),fig.svg)
   else writeFileSync(join(pending,"figure.png"),Buffer.from(fig.src.split(",")[1],"base64"))
   const data="window.figureSnapshots["+JSON.stringify(uid)+"] = "+JSON.stringify(fig)+"\n"

@@ -1,137 +1,66 @@
-# Paper Figure Studio
+# Paper Figure Studio · 论文绘图与批注
 
-**An agent skill draws your paper figures. A local browser editor lets you review and revise them.**
+[English](README.en.md) · [下载离线示例](https://github.com/cxw745/PaperFigureStudio/releases/latest/download/figure-demo.zip) · [Agent Skill](SKILL.md)
 
-[中文使用说明](README.zh-CN.md) · [Download the offline demo](https://github.com/cxw745/PaperFigureStudio/releases/latest/download/figure-demo.zip) · [Agent skill](SKILL.md) · [Input format](docs/format.md)
+**把论文交给 Agent，在浏览器里改配色、圈出要改的细节，刷新同一页就能对比新旧版本。**
 
-## Attach your paper and paste this into your agent
+![LLaDA 的两种构图，左图按阶段排列，右图逐轮对齐词元](docs/llada/compare-zh.png)
 
-Use an agent with file access and a terminal. Your agent handles setup and drawing. You only need to open the review page.
+## 附上论文，把这段话复制给 Agent
 
 ~~~text
-Use https://github.com/cxw745/PaperFigureStudio with the attached paper.
-Reuse a local copy or clone the repository into a new tools directory.
-Read SKILL.md and run the workflow for me. Design an original English
-method overview from the paper's text and equations. Verify it against
-the paper, generate the editable figure and open figures/index.html.
-Give me a link to that page. Keep the manuscript unchanged and do not
-upload the paper or figures. Add future revisions to the same figure ID.
+请用 https://github.com/cxw745/PaperFigureStudio 给附件论文画一张方法总览图。
+复用本地仓库或克隆到独立工具目录，阅读 SKILL.md 并替我执行。
+先用 figure-designer 构思。按我的投稿会议和研究主题查找相关论文，
+看它们的方法图和图注，简要列出图号和借鉴理由。篇数按相关性决定。
+根据本文正文和公式原创绘制可编辑 SVG，核对图意并检查排版。
+给我 figures/index.html 链接，后续改稿在同一图号下追加版本。
+保留论文原稿。检索只用公开主题词，不要上传论文或图稿。
 ~~~
 
-The agent must be able to access the repository or a local copy. The viewer runs offline. Check the agent provider's data policy before attaching a confidential paper.
+使用能读文件和运行命令的 Agent。可以附上目标会议、研究方向和图中文字语言。**Agent 负责检索与绘图**，审图页可离线打开。使用未公开稿件前，请检查所选 Agent 的数据处理方式。
 
-## One SVG, two palettes
+## 同一篇论文，两种画法
 
-The demo walks through scaled dot-product attention from [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762), §3.2.1, Equation 1. We used a two-dimensional query and three key–value pairs to make every number checkable. Try **Colors → Figure palettes → Papers → DCFA · Pine**. The geometry, text and numbers stay fixed.
+示例选自 [NeurIPS 2025 Oral《Large Language Diffusion Models》](https://neurips.cc/virtual/2025/oral/118609)。同一个 Agent 模拟两种委托方式，方便比较构图。图中的用词和置信度仅作示意。
 
-![The same worked attention example in the original colors and in blue, rust and green](docs/color.png)
+- **直接让 Agent 读论文画图**。第一版按预训练、指令微调、生成分三行，便于对照各阶段遮盖哪些位置。
+- **先看同领域的方法图**。第二版把训练和生成并排，右侧每列固定一个位置。沿着两条短柱往下看，就能看出“海水深蓝”中的“水、深”如何被重新遮盖，再填入“面、湛”。
 
-[Open the exported SVG](docs/attention.svg) · [Inspect the inputs](examples/attention-v2.json) · [Read the original paper](https://papers.nips.cc/paper/7181-attention-is-all-you-need)
+[查看本次参考的四篇论文、图号与构图取舍](examples/llada/README.md) · [查看绘图源码](examples/llada/draw.mjs)
 
-## Before and after
+## 在网页里改一版
 
-The first draft describes the three steps. In the revision, follow one row from its key score to its softmax weight and then to the value it scales. The renderer computes the output before rounding it for display.
+解压[离线示例](https://github.com/cxw745/PaperFigureStudio/releases/latest/download/figure-demo.zip)，直接打开 **index.html**。默认中文，顶部可切换 English。图稿提供译本时，图中文字一起切换。
 
-![Two revisions of scaled dot-product attention, from a verbal outline to a numerical example](docs/compare.png)
+![审图页中的 LLaDA 图和右侧组件色盘](docs/llada/studio-zh.png)
 
-[Download the offline demo](https://github.com/cxw745/PaperFigureStudio/releases/latest/download/figure-demo.zip), unzip it and open **index.html**. Select **Figure 2 → Before & after**. Choose **Versions** to compare adjacent drafts or **Original vs. styled** to check your edits against the original for this version.
+1. **配色**。保留原稿色开始。设定主色后，点另一个组件试配色建议，也可以调明度、饱和度、透明度和文字颜色。整图色盘支持 Color Hunt 链接。
+2. **样式与底色**。试试分区框、标题色带、连线转角，分别调画布和分区底色。可用选项取决于图源绑定。
+3. **批注**。圈出要改的部分，按编号写意见。点“复制配色与批注”发回 Agent，或导出批注 PNG。下载的 SVG 保留样式，不含批注。
+4. **前后对比**。看相邻版本，或在同一版里比较改色前后。图号分组，刷新可见新增版本。
 
-The interface and example figures open in English. Select **中文** in the top bar to switch languages. The viewer remembers your choice. It only switches figure text when the author supplies a translation.
-
-## Review a figure
-
-![Paper Figure Studio displaying the Transformer example, two revisions of Figure 2 and a component color wheel](docs/studio.png)
-
-| Control | What to do |
-| --- | --- |
-| Colors | Choose **Set base**, then select another component. Try a suggested hue or paste a Color Hunt link under **Figure palettes**. |
-| Style | Try panel outlines, numbered headings and square or rounded corners. |
-| Background | Set the canvas and panel backgrounds independently. |
-| Notes | Circle a region, place a pin or draw an arrow. Each mark has a numbered note. |
-| Copy settings & notes | Paste the settings, version and image coordinates into your agent chat. Nothing is sent automatically. |
-| Save SVG / Export PNG | Save a clean vector or a marked image with comments. PNG inputs support annotation only. |
-
-![A reviewer marks the query and the largest attention weight](docs/feedback.png)
-
-After clicking **Copy settings & notes**, paste the result after this instruction.
+![圈出置信度短柱和模型框，按编号写意见](docs/llada/feedback-zh.png)
 
 ~~~text
-Apply the following notes to the editable source. Keep the parts I did
-not mark. Append a revision under the same figure ID, summarize the
-changes and give me the same review link for a before-and-after check.
+请按下面的配色和编号批注修改图源，保留未标记的部分。
+在原图号下追加一版，写明改动，给我同一个链接做前后对比。
 ~~~
 
 <details>
-<summary>See the style controls</summary>
+<summary>只改配色会怎样？</summary>
 
-![Panel styles, heading style and connector settings](docs/styles.png)
+![同一图稿采用原始配色与紫杉色盘](docs/llada/color-zh.png)
 </details>
-
-## Agent reference
-
-Start with [SKILL.md](SKILL.md) and the [editable input format](docs/format.md). The agent reads the paper and creates the drawing plan or SVG. Node.js 20+ renders the figure and maintains the review folder.
 
 <details>
-<summary>Optional installation, commands and workspace layout</summary>
+<summary>给 Agent 的运行说明</summary>
 
-For repeated use with Codex, the agent can install the skill once with the user's permission.
+阅读 [SKILL.md](SKILL.md) 和 [图源格式](docs/format.md)。生成页面需要 Node.js 20+，[示例复现命令](examples/llada/README.md#reproduce-the-two-drafts)可直接运行。独立的 `paper FILE` 命令只摘录原文，方法图由 Agent 阅读论文后绘制。PDF 文字检查另需 Python 和 pypdf。
 
-~~~sh
-git clone https://github.com/cxw745/PaperFigureStudio.git "$HOME/.codex/skills/paper-figure-studio"
-~~~
-
-### Run from the terminal
-
-From a checkout of this repository, the following example uses no model, package installation or server.
-
-~~~sh
-node scripts/studio.mjs add examples/transformer.json --paper Transformer --figure 1 --label "Attention in the Transformer"
-node scripts/studio.mjs add examples/attention-v1.json --figure 2 --label "Scaled dot-product attention" --note "Describe the three steps"
-node scripts/studio.mjs add examples/attention-v2.json --figure 2 --note "Work through a numerical example"
-node scripts/studio.mjs list
-~~~
-
-Open **figures/index.html**. Refresh it after adding a version. Use the same `--out` folder for a single paper, the same `--figure` for a revision, and a different ID for a new figure. The page opens the most recently added version. The dropdown keeps older versions accessible. Repeating the latest identical submission has no effect.
-
-For a quick extractive overview use a Markdown, UTF-8 text or TeX manuscript. PDF input additionally requires Python 3 with [pypdf](https://pypdf.readthedocs.io/) installed in the environment you choose.
-
-~~~sh
-node scripts/studio.mjs paper manuscript.md --paper "Study" --out study/figures
-node scripts/studio.mjs paper paper.pdf --paper "Study" --out study/figures --figure 2
-~~~
-
-The standalone reader displays up to six sentences from the abstract or opening text. A scanned PDF needs OCR first. For a method diagram, use the agent workflow above or provide an authored plan. The command below checks the example's declared terms against the [Transformer manuscript](https://arxiv.org/abs/1706.03762) before rendering.
-
-~~~sh
-node scripts/studio.mjs paper attention.pdf --plan examples/attention-v2.json --paper Transformer --out transformer/figures --figure 2
-~~~
-
-### One folder per paper
-
-~~~text
-figures/
-  index.html           open this page for every review
-  catalog.js           figure numbers, version notes and dates
-  versions/
-    1/v001/
-    2/v001/
-    2/v002/            plan.json, figure.svg and snapshot.js
-~~~
-
-Keep the folder together. The page saves choices and notes per revision in browser storage when available. Export them before clearing data or switching devices. Moving the folder may change the browser's storage scope. Notes do not edit the source or travel with a copied folder. See [how to reuse a revision and prepare custom SVG inputs](docs/format.md).
-
-Upgrade an older gallery in place with `node scripts/studio.mjs upgrade --out figures`. This backs up the previous viewer and keeps the catalog, figure versions and browser storage keys.
-
-### Reproduce the browser test
-
-With Python Playwright and Chromium available, run `python3 tests/browser.py` from the repository root. It checks both languages, comparisons, refresh, version isolation, styling, annotations and exports.
-
+每篇论文保留一个完整的 figures 目录。批注保存在当前浏览器，换设备或清理数据前先导出。PNG 输入仅支持批注。升级旧页面使用 `node scripts/studio.mjs upgrade --out figures`，旧入口会备份，图稿和版本目录保留。
 </details>
 
-## Credits and license
+## 来源与许可
 
-- **Demo paper** — Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser and Illia Polosukhin. [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762). Advances in Neural Information Processing Systems 30, 2017. Our original diagrams follow §§3.2.1 and 3.2.3. The numerical inputs are illustrative. We did not reproduce the authors' figures or model outputs.
-- The [earlier RAG example](examples/mixture-v2.json) remains available. It uses the text and equations of Lewis et al., [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401), NeurIPS 2020, §§2.1–2.2.
-- [HKUSTDial / Supervisor-Skills, figure-designer](https://github.com/HKUSTDial/Supervisor-Skills/tree/30759eb2fb907f7263cbae40e2d9720f5294a526/skills/figure-designer) informed our composition and review workflow. This optional skill provides design guidance. The diagram renderer and editor are implemented here. The upstream skill is separately licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) and is not bundled.
-- The paper-inspired presets draw on the panel treatments in [AFlow, Fig. 3](https://arxiv.org/pdf/2410.10762#page=5), [Alpha-SQL, Fig. 3](https://arxiv.org/pdf/2502.17248#page=4), [DCFA, Fig. 2](https://aclanthology.org/2026.emnlp-main.1887/) and [EDGE, Fig. 2](https://aclanthology.org/2026.findings-emnlp.387/). They are interpretations, not official conference templates. Color references include [Color Hunt](https://colorhunt.co/), the [Sessions color wheel](https://www.sessions.edu/color-calculator/) and [W3C contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
-- [MIT](LICENSE) covers the original code and documentation. Third-party publications, inputs and optional tools retain their own terms.
+示例依据 Nie 等人的[论文 §§2.1–2.4](https://arxiv.org/abs/2502.09992)原创绘制。构图参考 [HKUSTDial / Supervisor-Skills 的 figure-designer](https://github.com/HKUSTDial/Supervisor-Skills/tree/30759eb2fb907f7263cbae40e2d9720f5294a526/skills/figure-designer)，该技能按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 独立许可，仓库未包含其源码。项目原创代码和文档采用 [MIT](LICENSE)。第三方资料沿用各自许可。

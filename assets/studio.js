@@ -5,20 +5,14 @@ const looks = {
   "浅色分区": [6,0,4,false,true,3,"跟随配色"],
   "仅边框": [0,0.7,3,false,false,3,"跟随配色"],
   "浅底加框": [5,0.6,4,false,true,3,"跟随配色"],
-  "AFlow": [0,0.65,6,false,false,4,"墨色"],
-  "Alpha-SQL": [0,0.65,0,false,false,0,"蓝灰"],
-  "DCFA": [0,0.8,4,false,false,3,"灰色短划"],
-  "EDGE": [0,0.45,5,false,true,0,"跟随配色"],
+  "墨色圆角": [0,0.65,6,false,false,4,"墨色"],
+  "蓝灰直角": [0,0.65,0,false,false,0,"蓝灰"],
+  "灰色虚线": [0,0.8,4,false,false,3,"灰色短划"],
+  "分色轮廓": [0,0.45,5,false,true,0,"跟随配色"],
   "淡彩直角":[7,0.45,0,false,false,0,"跟随配色"],
   "浅底短划":[4,0.6,5,false,true,2,"灰色短划"],
   "标题分带":[0,0,0,false,false,0,"跟随配色"],
   "左侧色条":[3,0,0,false,false,3,"跟随配色"]
-}
-const references={
-  "AFlow":"图 3 · 白底、圆角墨色分区",
-  "Alpha-SQL":"图 3 · 蓝灰直角框、直角走线",
-  "DCFA":"图 2 · 灰色短划分区、圆角走线",
-  "EDGE":"图 2 · 分色轮廓、圆形编号"
 }
 const outlines={"墨色":"#363b42","蓝灰":"#42627a","灰色短划":"#93999f"}
 const colorMix = (hex,percent) => {
@@ -389,7 +383,6 @@ function addLayout(editor,fig){
     if(name==="标题分带") shape.style.borderTop="4px solid #8eb4c9"
     if(name==="左侧色条") shape.style.borderLeft="4px solid #45617c"
     if(values[6]==="灰色短划") shape.style.borderStyle="dashed"
-    if(references[name]) button.title=ui(references[name])
     button.append(ui(name))
     button.onclick=()=>changeStyle(s=>{
       const [tint,edge,radius,lines,badges,bend,outline]=values

@@ -1,13 +1,12 @@
 // 只翻译工具的界面。论文图稿仅使用作者明确提供的双语版本。
 const preference=key+":language"
-let language=storage?.getItem(preference)==="zh"?"zh":"en"
+let language=storage?.getItem(preference)==="en"?"en":"zh"
 const say=(en,zh)=>language==="zh"?zh:en
 const labels={
   "原始配色":"Original","原有":"Originals","论文灵感":"Papers","冷色":"Cool","暖色":"Warm","低饱和":"Muted",
   "深海蓝":"Deep sea","炭灰青":"Charcoal & teal","沙岸":"Sand","暮色":"Dusk","苔与陶":"Moss & clay","雾粉":"Blush","冰川":"Glacier",
-  "AFlow · 青金":"AFlow · Gold","AFlow · 海盐":"AFlow · Sea salt","Alpha-SQL · 湖蓝":"Alpha-SQL · Lake",
-  "Alpha-SQL · 蓝莓":"Alpha-SQL · Berry","DCFA · 蓝松":"DCFA · Pine","DCFA · 青橙":"DCFA · Citrus",
-  "EDGE · 紫杉":"EDGE · Iris","EDGE · 晚霞":"EDGE · Sunset",
+  "青金":"Teal & gold","海盐":"Sea salt","湖蓝":"Lake","莓紫":"Berry","蓝松":"Pine","青橙":"Teal & citrus",
+  "紫杉":"Iris","晚霞":"Sunset","墨色圆角":"Ink curves","蓝灰直角":"Square frames","灰色虚线":"Dashed outlines","分色轮廓":"Color outlines",
   "海湾":"Bay","雨林":"Rainforest","蓝莓":"Blueberry","靛青":"Indigo","陶土":"Terracotta","秋林":"Autumn",
   "珊瑚":"Coral","杏与梅":"Apricot & plum","云杉":"Spruce","石板":"Slate","蓝灰":"Blue gray","薰衣草":"Lavender",
   "整图色盘 · 展开选用":"Figure palettes","读取":"Load","适配整图":"Apply to figure",
@@ -23,8 +22,6 @@ const labels={
   "白底":"White","浅色分区":"Tinted panels","仅边框":"Outlines","浅底加框":"Tint & outline",
   "淡彩直角":"Square tints","浅底短划":"Dashed tints","标题分带":"Title bands","左侧色条":"Side stripes",
   "跟随配色":"Match colors","墨色":"Ink","灰色短划":"Gray dashes","自动":"Auto","整图":"Canvas",
-  "图 3 · 白底、圆角墨色分区":"Fig. 3 · Rounded ink outlines","图 3 · 蓝灰直角框、直角走线":"Fig. 3 · Blue-gray square corners",
-  "图 2 · 灰色短划分区、圆角走线":"Fig. 2 · Dashed panels and curved elbows","图 2 · 分色轮廓、圆形编号":"Fig. 2 · Colored outlines and numbered circles",
   "先设主色，再点组件名试搭配。":"Set a base, then pick a component.","微调与文字 ↓":"Tune & text ↓","微调 ↓":"Tune ↓",
   "分区背景":"Panel backgrounds","底色浓度":"Tint strength","连线转角":"Connectors","直角":"Square","小圆角":"Small","圆角":"Round","大圆角":"Large",
   "连线弧度":"Bend radius","分区边框":"Panel border","边框宽度":"Border width","外框圆角":"Corner radius","标题分隔线":"Title rules","圆形编号":"Badges",
