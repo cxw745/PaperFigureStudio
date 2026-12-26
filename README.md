@@ -49,10 +49,10 @@ Agent 负责读论文、核对方法和画图。本地脚本把图稿整理进�
 <summary>可选：在 Codex 中安装一次，以后跨项目使用</summary>
 
 ~~~text
-请用 $skill-installer 将 https://github.com/cxw745/PaperFigureStudio 的根目录安装为 paper-figure-studio，已有安装请保留。
+请用 $skill-installer 将 https://github.com/cxw745/PaperFigureStudio 的根目录安装为 cxw-paper-figure-studio，已有安装请保留。
 ~~~
 
-下次附上论文后直接发送 `$paper-figure-studio 为这篇论文画英文方法总览图。`
+下次附上论文后直接发送 `$cxw-paper-figure-studio 为这篇论文画英文方法总览图。`
 
 </details>
 

@@ -1,5 +1,5 @@
 ---
-name: paper-figure-studio
+name: cxw-paper-figure-studio
 license: CC-BY-NC-SA-4.0
 description: Draw and revise original paper figures from manuscripts. Use for evidence-based design, academic and web-inspired variants, editable vector drawings, numbered feedback and offline comparisons.
 ---

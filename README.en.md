@@ -47,10 +47,10 @@ Provide a PDF, LaTeX source or public paper link. Use an agent with file, termin
 <summary>Optional installation for future Codex projects</summary>
 
 ~~~text
-Use $skill-installer to install the root of https://github.com/cxw745/PaperFigureStudio as paper-figure-studio. Preserve existing installations.
+Use $skill-installer to install the root of https://github.com/cxw745/PaperFigureStudio as cxw-paper-figure-studio. Preserve existing installations.
 ~~~
 
-Next time, attach your paper and send `$paper-figure-studio Draw an English method overview for this paper.`
+Next time, attach your paper and send `$cxw-paper-figure-studio Draw an English method overview for this paper.`
 
 </details>
 
