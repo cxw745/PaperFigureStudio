@@ -1,0 +1,12 @@
+{
+  "kind": "flow",
+  "kicker": "LEWIS ET AL.   /   NEURIPS 2020     ·     § 2.2",
+  "title": "From a question to a set of passages",
+  "sourceTerms": ["DPR", "retriever", "passages"],
+  "nodes": [
+    {"name":"Encode", "detail":"The question encoder maps the input to a dense vector."},
+    {"name":"Retrieve", "detail":"Search the passage index for vectors with the largest inner products."},
+    {"name":"Weight", "detail":"Normalize scores over the retrieved set to weight the candidate passages."}
+  ],
+  "caption":"An original summary of the retrieval stage. The generator receives the input together with each candidate passage."
+}

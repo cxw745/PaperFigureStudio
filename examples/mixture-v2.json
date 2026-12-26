@@ -1,0 +1,13 @@
+{
+  "kind":"compare",
+  "kicker":"LEWIS ET AL.   /   NEURIPS 2020     ·     § 2.1",
+  "title":"When does RAG combine evidence from different passages?",
+  "sourceTerms":["RAG-Sequence","RAG-Token","marginalize"],
+  "nodes":[
+    {"name":"Retrieval","query":"One input query","index":"Top passages","unit":"Passage","detail":"Each passage receives a retrieval weight."},
+    {"name":"RAG-Sequence","order":"Multiply, then mix","intermediate":"Passage likelihood","combine":"Weighted sum over passages","detail":"Score the whole sequence under each passage, then combine the sequence scores."},
+    {"name":"RAG-Token","order":"Mix, then multiply","intermediate":"Token probability","combine":"Product over positions","detail":"Combine passage evidence at each token position, then multiply the token probabilities."}
+  ],
+  "legend":"Rows are passages. Columns are token positions. Each cell is a conditional token probability. The example uses three of each.",
+  "caption":"Both routes score the same candidate answer. Outlines show which cells are combined first. Retrieval weights enter the weighted sums."
+}

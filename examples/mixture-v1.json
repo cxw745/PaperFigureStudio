@@ -1,0 +1,11 @@
+{
+  "kind":"map",
+  "title":"How RAG scores a proposed answer",
+  "kicker":"LEWIS ET AL.   /   NEURIPS 2020     ·     § 2.1",
+  "sourceTerms":["RAG-Sequence","RAG-Token"],
+  "nodes":[
+    {"name":"Shared inputs","detail":"Both variants use a set of retrieved passages and a weight for each passage."},
+    {"name":"RAG-Sequence","detail":"For each passage, multiply token probabilities. Then take the weighted sum across passages."},
+    {"name":"RAG-Token","detail":"For each token, take the weighted sum across passages. Then multiply across positions."}
+  ]
+}

@@ -1,0 +1,121 @@
+import {createHash, randomUUID} from "node:crypto"
+import {existsSync, mkdirSync, readFileSync, renameSync, rmdirSync, writeFileSync} from "node:fs"
+import {dirname, extname, join, resolve} from "node:path"
+import {parseArgs} from "node:util"
+import {paperMap, renderPlan} from "./svg.mjs"
+
+const {values,positionals}=parseArgs({
+  allowPositionals:true,
+  options:Object.fromEntries(["out","paper","figure","label","note","plan"].map(name=>[name,{type:"string"}]))
+})
+const [command,input]=positionals
+const out=resolve(values.out??"figures")
+const index=join(out,"index.html")
+const catalogPath=join(out,"catalog.js")
+const prefix="window.figureCatalog = "
+const read=path=>readFileSync(path,"utf8")
+const asset=name=>read(new URL("../assets/"+name,import.meta.url))
+const group=values.figure??"1"
+
+function loadLibrary(){
+  if(!existsSync(catalogPath)){
+    if(existsSync(index)) throw new Error("Choose another --out directory. An unrelated index.html already exists.")
+    return {format:1,key:randomUUID(),paper:values.paper??"Paper",entries:[]}
+  }
+  const contents=read(catalogPath)
+  if(!contents.startsWith(prefix)) throw new Error("Unrecognized catalog")
+  const data=JSON.parse(contents.slice(prefix.length))
+  if(data.format!==1) throw new Error("Unsupported library format")
+  if(values.paper && values.paper!==data.paper) throw new Error("Use one directory per paper")
+  return data
+}
+
+function createIndex(){
+  if(existsSync(index)) return
+  const app=asset("studio.js")+"\n"+asset("harmony.js")
+  const html=asset("review.html").replace("// REVIEW_STUDIO",()=>app)
+  writeFileSync(index,html,{flag:"wx"})
+}
+
+function prepareFile(path){
+  if(extname(path).toLowerCase()===".png"){
+    const image=readFileSync(path)
+    if(image.subarray(0,8).toString("hex")!=="89504e470d0a1a0a") throw new Error("Invalid PNG")
+    return {fig:{src:"data:image/png;base64,"+image.toString("base64")}}
+  }
+  const plan=JSON.parse(read(path))
+  if(!plan.svg) return {fig:renderPlan(plan),plan}
+  const svg=read(resolve(dirname(path),plan.svg))
+  if(!svg.includes("viewBox=")||!plan.roles?.length||!(plan.width>0 && plan.height>0)){
+    throw new Error("Static SVG needs viewBox, width, height and color roles")
+  }
+  const bound=new Set()
+  for(const role of plan.roles){
+    if(!/^#[\da-f]{6}$/i.test(role.color)) throw new Error("Invalid role color")
+    role.tones??={[role.color]:100}
+    for(const [hex,tone] of Object.entries(role.tones)){
+      const source=hex.toLowerCase()
+      if(bound.has(source)||!svg.toLowerCase().includes(source)||!(tone>0 && tone<=100)) throw new Error("Check SVG color binding "+source)
+      bound.add(source)
+    }
+  }
+  for(const colors of Object.values(plan.presets??{})){
+    if(colors.length!==plan.roles.length||colors.some(c=>!/^#[\da-f]{6}$/i.test(c))) throw new Error("Check preset colors")
+  }
+  return {fig:{...plan,svg},plan:{...plan,svg:"figure.svg"}}
+}
+
+function append(library,{fig,plan}){
+  if(!/^[\w-]+$/.test(group)) throw new Error("Use a figure number or a short ID such as S1")
+  const previous=library.entries.filter(e=>e.group===group).at(-1)
+  const label=values.label??previous?.label??plan?.title??"Figure "+group
+  const note=values.note??""
+  const digest=createHash("sha256").update(JSON.stringify({fig,label,note})).digest("hex")
+  if(previous?.digest===digest){
+    console.log("Unchanged. "+index)
+    return
+  }
+  const version=(previous?.version??0)+1
+  const uid=randomUUID()
+  const dir="versions/"+group+"/v"+String(version).padStart(3,"0")
+  const target=join(out,dir)
+  mkdirSync(dirname(target),{recursive:true})
+  createIndex()
+  // 先完整写入版本，最后原子更新目录。相同图号的旧文件永远不改写。
+  const pending=join(dirname(target),".new-"+uid)
+  mkdirSync(pending)
+  if(plan) writeFileSync(join(pending,"plan.json"),JSON.stringify(plan,null,2)+"\n")
+  if(fig.svg) writeFileSync(join(pending,"figure.svg"),fig.svg)
+  else writeFileSync(join(pending,"figure.png"),Buffer.from(fig.src.split(",")[1],"base64"))
+  const data="window.figureSnapshots["+JSON.stringify(uid)+"] = "+JSON.stringify(fig)+"\n"
+  writeFileSync(join(pending,"snapshot.js"),data)
+  renameSync(pending,target)
+  library.entries.push({uid,group,version,label,note,digest,file:dir+"/snapshot.js",date:new Date().toISOString().slice(0,10)})
+  const staged=catalogPath+"."+uid
+  writeFileSync(staged,prefix+JSON.stringify(library,null,2)+"\n",{flag:"wx"})
+  renameSync(staged,catalogPath)
+  console.log("Figure "+group+" v"+version+" → "+index)
+}
+
+if(command==="list"){
+  for(const e of loadLibrary().entries) console.log(e.group,"v"+e.version,e.label,e.note,dirname(e.file))
+}else if(input && ["add","paper"].includes(command)){
+  let source
+  if(command==="paper"){
+    const supplied=values.plan?prepareFile(values.plan):null
+    const plan=paperMap(input,supplied?.plan?.sourceTerms)
+    source=supplied??{fig:renderPlan(plan),plan}
+  }else source=prepareFile(input)
+  mkdirSync(out,{recursive:true})
+  const lock=join(out,".publishing")
+  mkdirSync(lock)
+  try{
+    append(loadLibrary(),source)
+  }finally{
+    rmdirSync(lock)
+  }
+}else{
+  console.log("node scripts/studio.mjs paper FILE [--plan diagram.json] | add PLAN_OR_PNG | list")
+  console.log("  --out figures --paper TITLE --figure 1 --label NAME --note CHANGE")
+  if(command && command!=="help") process.exitCode=1
+}
