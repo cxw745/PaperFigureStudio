@@ -1,0 +1,23 @@
+{
+  "kind":"map",
+  "title":"Where does attention read from?",
+  "kicker":"VASWANI ET AL.   /   2017     ·     § 3.2.3",
+  "sourceTerms":["encoder-decoder attention","self-attention"],
+  "caption":"The decoder uses two kinds of attention. Only the first blocks future target positions.",
+  "nodes":[
+    {"name":"Encoder self-attention","detail":"Each source position can read every source position. The encoder supplies the memory for the decoder."},
+    {"name":"Masked self-attention","detail":"Within the decoder, each target position can read its own input and earlier inputs. The mask hides later ones."},
+    {"name":"Cross-attention","detail":"The decoder supplies the queries. Keys and values come from the encoder, so each query can read the source."}
+  ],
+  "zh":{
+    "title":"注意力从哪里读取信息？",
+    "label":"三种注意力",
+    "note":"区分编码器和解码器的可见范围",
+    "caption":"解码器里的两种注意力中，只有掩码自注意力需要遮住后续目标位置。",
+    "nodes":[
+      {"name":"编码器自注意力","detail":"每个输入位置都可以读取所有输入位置。编码器的输出会供解码器使用。"},
+      {"name":"掩码自注意力","detail":"在解码器中，每个位置可以看到当前位置及之前的输入。掩码会遮住后续位置。"},
+      {"name":"交叉注意力","detail":"解码器提供查询，编码器提供键和值。每个查询都可以读取源序列。"}
+    ]
+  }
+}

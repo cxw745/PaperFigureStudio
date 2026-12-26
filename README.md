@@ -20,11 +20,19 @@ upload the paper or figures. Add future revisions to the same figure ID.
 
 The agent must be able to access the repository or a local copy. The viewer runs offline. Check the agent provider's data policy before attaching a confidential paper.
 
+## One SVG, two palettes
+
+The demo walks through scaled dot-product attention from [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762), §3.2.1, Equation 1. We used a two-dimensional query and three key–value pairs to make every number checkable. Try **Colors → Figure palettes → Papers → DCFA · Pine**. The geometry, text and numbers stay fixed.
+
+![The same worked attention example in the original colors and in blue, rust and green](docs/color.png)
+
+[Open the exported SVG](docs/attention.svg) · [Inspect the inputs](examples/attention-v2.json) · [Read the original paper](https://papers.nips.cc/paper/7181-attention-is-all-you-need)
+
 ## Before and after
 
-In the first draft, readers have to infer the order of operations from three paragraphs. In the revision, row and column outlines show which probabilities RAG combines first.
+The first draft describes the three steps. In the revision, follow one row from its key score to its softmax weight and then to the value it scales. The renderer computes the output before rounding it for display.
 
-![Two revisions of the same figure, from text descriptions to row and column diagrams](docs/compare.png)
+![Two revisions of scaled dot-product attention, from a verbal outline to a numerical example](docs/compare.png)
 
 [Download the offline demo](https://github.com/cxw745/PaperFigureStudio/releases/latest/download/figure-demo.zip), unzip it and open **index.html**. Select **Figure 2 → Before & after**. Choose **Versions** to compare adjacent drafts or **Original vs. styled** to check your edits against the original for this version.
 
@@ -32,7 +40,7 @@ The interface and example figures open in English. Select **中文** in the top 
 
 ## Review a figure
 
-![Paper Figure Studio with an original RAG comparison, two revisions of Figure 2, and a component color wheel](docs/studio.png)
+![Paper Figure Studio displaying the Transformer example, two revisions of Figure 2 and a component color wheel](docs/studio.png)
 
 | Control | What to do |
 | --- | --- |
@@ -43,7 +51,7 @@ The interface and example figures open in English. Select **中文** in the top 
 | Copy settings & notes | Paste the settings, version and image coordinates into your agent chat. Nothing is sent automatically. |
 | Save SVG / Export PNG | Save a clean vector or a marked image with comments. PNG inputs support annotation only. |
 
-![An example review with numbered comments on the matrix and final aggregation step](docs/feedback.png)
+![A reviewer marks the query and the largest attention weight](docs/feedback.png)
 
 After clicking **Copy settings & notes**, paste the result after this instruction.
 
@@ -77,9 +85,9 @@ git clone https://github.com/cxw745/PaperFigureStudio.git "$HOME/.codex/skills/p
 From a checkout of this repository, the following example uses no model, package installation or server.
 
 ~~~sh
-node scripts/studio.mjs add examples/retrieval.json --paper RAG --figure 1 --label Retriever
-node scripts/studio.mjs add examples/mixture-v1.json --figure 2 --label Mixtures --note "Definitions"
-node scripts/studio.mjs add examples/mixture-v2.json --figure 2 --label Mixtures --note "Compare the aggregation order"
+node scripts/studio.mjs add examples/transformer.json --paper Transformer --figure 1 --label "Attention in the Transformer"
+node scripts/studio.mjs add examples/attention-v1.json --figure 2 --label "Scaled dot-product attention" --note "Describe the three steps"
+node scripts/studio.mjs add examples/attention-v2.json --figure 2 --note "Work through a numerical example"
 node scripts/studio.mjs list
 ~~~
 
@@ -92,10 +100,10 @@ node scripts/studio.mjs paper manuscript.md --paper "Study" --out study/figures
 node scripts/studio.mjs paper paper.pdf --paper "Study" --out study/figures --figure 2
 ~~~
 
-The standalone reader displays up to six sentences from the abstract or opening text. A scanned PDF needs OCR first. For a method diagram, use the agent workflow above or provide an authored plan. The command below checks the example's declared terms against the [RAG manuscript](https://arxiv.org/abs/2005.11401) before rendering.
+The standalone reader displays up to six sentences from the abstract or opening text. A scanned PDF needs OCR first. For a method diagram, use the agent workflow above or provide an authored plan. The command below checks the example's declared terms against the [Transformer manuscript](https://arxiv.org/abs/1706.03762) before rendering.
 
 ~~~sh
-node scripts/studio.mjs paper rag.pdf --plan examples/mixture-v2.json --paper RAG --out rag/figures --figure 2
+node scripts/studio.mjs paper attention.pdf --plan examples/attention-v2.json --paper Transformer --out transformer/figures --figure 2
 ~~~
 
 ### One folder per paper
@@ -122,7 +130,8 @@ With Python Playwright and Chromium available, run `python3 tests/browser.py` fr
 
 ## Credits and license
 
-- The example is our original diagram based on the **text and equations** of Lewis et al., [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401), NeurIPS 2020, §§2.1–2.2. We designed it without consulting the paper's figures. Three passages and three positions illustrate the operation order, not a reported experiment.
+- **Demo paper** — Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser and Illia Polosukhin. [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762). Advances in Neural Information Processing Systems 30, 2017. Our original diagrams follow §§3.2.1 and 3.2.3. The numerical inputs are illustrative. We did not reproduce the authors' figures or model outputs.
+- The [earlier RAG example](examples/mixture-v2.json) remains available. It uses the text and equations of Lewis et al., [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401), NeurIPS 2020, §§2.1–2.2.
 - [HKUSTDial / Supervisor-Skills, figure-designer](https://github.com/HKUSTDial/Supervisor-Skills/tree/30759eb2fb907f7263cbae40e2d9720f5294a526/skills/figure-designer) informed our composition and review workflow. This optional skill provides design guidance. The diagram renderer and editor are implemented here. The upstream skill is separately licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) and is not bundled.
 - The paper-inspired presets draw on the panel treatments in [AFlow, Fig. 3](https://arxiv.org/pdf/2410.10762#page=5), [Alpha-SQL, Fig. 3](https://arxiv.org/pdf/2502.17248#page=4), [DCFA, Fig. 2](https://aclanthology.org/2026.emnlp-main.1887/) and [EDGE, Fig. 2](https://aclanthology.org/2026.findings-emnlp.387/). They are interpretations, not official conference templates. Color references include [Color Hunt](https://colorhunt.co/), the [Sessions color wheel](https://www.sessions.edu/color-calculator/) and [W3C contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 - [MIT](LICENSE) covers the original code and documentation. Third-party publications, inputs and optional tools retain their own terms.

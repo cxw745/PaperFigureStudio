@@ -1,0 +1,21 @@
+{
+  "kind":"flow",
+  "title":"Scaled dot-product attention",
+  "kicker":"ATTENTION IS ALL YOU NEED     /     § 3.2.1     ·     EQ. 1",
+  "sourceTerms":["Scaled Dot-Product Attention","softmax"],
+  "nodes":[
+    {"name":"Score the keys","detail":"Take the dot product of the query with each key. Divide each score by the square root of the key dimension."},
+    {"name":"Normalize","detail":"Apply softmax to the scaled scores to obtain one weight per key. These weights sum to one."},
+    {"name":"Mix the values","detail":"Multiply each value vector by its weight and sum the results to get the output for this query."}
+  ],
+  "zh":{
+    "title":"缩放点积注意力",
+    "label":"注意力计算",
+    "note":"用三个步骤说明公式",
+    "nodes":[
+      {"name":"给键打分","detail":"将查询与每个键做点积，再将分数除以键向量维度的平方根。"},
+      {"name":"归一化","detail":"用 softmax 将缩放后的分数转为权重。每个键对应一个权重，所有权重之和为 1。"},
+      {"name":"加权求和","detail":"将每个值向量乘以对应的权重，再相加，得到这个查询的输出向量。"}
+    ]
+  }
+}

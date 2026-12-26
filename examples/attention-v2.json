@@ -1,0 +1,28 @@
+{
+  "kind":"attention",
+  "title":"How does one query mix three values?",
+  "kicker":"ATTENTION IS ALL YOU NEED     /     § 3.2.1     ·     EQ. 1",
+  "sourceTerms":["Scaled Dot-Product Attention","softmax","queries and keys"],
+  "query":[1,1],
+  "keys":[[1,1],[1,0],[-1,1]],
+  "values":[[1,0],[0,1],[1,1]],
+  "nodes":[
+    {"name":"Score the keys","detail":"Dot product divided by √2","color":"#7742ce"},
+    {"name":"Normalize","detail":"Softmax weights","color":"#007f95"},
+    {"name":"Mix the values","detail":"Weight × value","color":"#ce3c69"}
+  ],
+  "legend":"One attention head, without masking. Illustrative inputs. Numbers are rounded only for display.",
+  "caption":"The first key receives 57.6% of the weight. All three value vectors contribute to the output. This is a worked example, not measured model behavior.",
+  "zh":{
+    "title":"一个查询如何组合三个值向量？",
+    "label":"注意力计算",
+    "note":"用一组数值展示分数、权重与输出",
+    "nodes":[
+      {"name":"给键打分","detail":"查询与键的点积除以 √2","color":"#7742ce"},
+      {"name":"归一化","detail":"Softmax 权重","color":"#007f95"},
+      {"name":"加权求和","detail":"权重 × 值向量","color":"#ce3c69"}
+    ],
+    "legend":"单个注意力头，无掩码。输入为教学示例，计算完成后统一四舍五入。",
+    "caption":"第一个键获得 57.6% 的权重，三个值向量都参与输出。这是教学算例，不代表模型实测结果。"
+  }
+}

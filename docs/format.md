@@ -5,6 +5,7 @@
 Use UTF-8 JSON with a short `title` and one to six `nodes`. A node needs `name` and `detail`. It can specify its own six-digit `color`. Choose distinct role colors. Keep labels short and preview the output at the intended print width. The renderer wraps body text but cannot typeset arbitrary LaTeX.
 
 - [Flow](../examples/retrieval.json) uses arrows to show ordered operations.
+- [Attention](../examples/attention-v2.json) computes scaled dot-product attention for a two-dimensional query, three keys and three values. Use small numbers that fit the labels. When changing the inputs, check all captions and translations. The script recomputes the scores, weights and output, but it does not write new captions.
 - [Map](../examples/mixture-v1.json) puts parallel explanations side by side.
 - [Compare](../examples/mixture-v2.json) specifically contrasts two orders of aggregating a three-by-three probability grid. The grid is schematic. Use a custom SVG for other scientific comparisons.
 

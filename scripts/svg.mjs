@@ -158,8 +158,60 @@ function comparison(plan,fig){
   return draw(fig,parts,756)
 }
 
+// 单查询、三组键值的教学算例。权重和输出共用未舍入的计算结果。
+export function attentionValues({query,keys,values}){
+  const pair=v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)
+  const triple=m=>Array.isArray(m)&&m.length===3&&m.every(pair)
+  if(!pair(query)||!triple(keys)||!triple(values)) throw new Error("Expected one 2D query and three 2D key/value pairs")
+  const scores=keys.map(k=>(query[0]*k[0]+query[1]*k[1])/Math.SQRT2)
+  const exp=scores.map(score=>Math.exp(score-Math.max(...scores)))
+  const sum=exp.reduce((a,b)=>a+b,0)
+  const weights=exp.map(x=>x/sum)
+  const output=query.map((_,j)=>values.reduce((v,row,i)=>v+weights[i]*row[j],0))
+  return {scores,weights,output}
+}
+
+function attention(plan,fig){
+  if(plan.nodes.length!==3||!plan.legend) throw new Error("Attention needs three stages and a legend")
+  const {scores,weights,output}=attentionValues(plan)
+  const zh=plan.language==="zh"
+  const parts=header(plan)
+  const [a,b,c]=fig.roles.map(r=>r.color)
+  const vector=v=>"["+v.join(",  ")+"]"
+  const middle=(x,y,t,size,color=ink)=>text(x,y,t,size,color,700,"middle")
+  const band=(x,y,w,h,color,opacity)=>'<g opacity="'+opacity+'">'+rect(x,y,w,h,color,"none",8)+'</g>'
+  const xs=[28,501,974]
+  parts.push(text(1400,95,"softmax(QKᵀ / √dₖ) V",28,ink,400,"end"))
+  for(const [i,x] of xs.entries()){
+    stage(fig,parts,i,x,140,438,480,plan.nodes[i].name)
+    parts.push(text(x+20,237,plan.nodes[i].detail,22,"#455468"))
+    if(i<2) parts.push(arrow(x+441,381,x+468,fig.roles[i].color))
+  }
+  const subs=["₁","₂","₃"]
+  for(let i=0;i<3;i++){
+    const y=296+85*i
+    parts.push(rect(51,y-29,393,60,"white","#dce3e9",8))
+    parts.push(middle(87,y+9,"k"+subs[i],25,a),middle(183,y+9,vector(plan.keys[i]),25))
+    parts.push(arrow(250,y,303,a),middle(376,y+9,scores[i].toFixed(3),25,a))
+    parts.push(rect(525,y-13,276,27,"#e6ebf0","none",3))
+    parts.push(rect(525,y-13,276*weights[i],27,b,"none",3))
+    parts.push(text(913,y+9,(100*weights[i]).toFixed(1)+"%",25,b,700,"end"))
+    parts.push(middle(1023,y+9,"v"+subs[i],25,c),line(1061,y-19,1061,y+19))
+    parts.push(middle(1126,y+9,weights[i].toFixed(3),25,b),middle(1203,y+9,"×",25))
+    parts.push(band(1241,y-27,147,54,c,.10))
+    parts.push(middle(1315,y+9,vector(plan.values[i]),25,c))
+  }
+  for(const [i,t] of ["q = "+vector(plan.query),"Σ αᵢ = 1",vector(output.map(v=>v.toFixed(3)))].entries()){
+    const color=fig.roles[i].color
+    parts.push(line(xs[i]+20,519,xs[i]+418,519),band(xs[i]+21,540,396,59,color,.11))
+    parts.push(middle(xs[i]+219,578,(i===2?(zh?"输出  ":"Output  "):"")+t,25,color))
+  }
+  parts.push(line(30,651,1410,651),text(32,691,plan.legend,20,"#4a596d"))
+  return draw(fig,parts,720)
+}
+
 export function renderPlan(plan){
-  if(!["map","flow","compare"].includes(plan.kind)) throw new Error("Use kind map, flow or compare")
+  if(!["map","flow","compare","attention"].includes(plan.kind)) throw new Error("Use kind map, flow, compare or attention")
   if(!plan.title||!Array.isArray(plan.nodes)||!plan.nodes.length||plan.nodes.length>6) throw new Error("Supply a title and 1–6 nodes")
   if(plan.kind==="compare"){
     const [input,first,second]=plan.nodes
@@ -176,9 +228,10 @@ export function renderPlan(plan){
   })
   if(new Set(roles.map(r=>r.color.toLowerCase())).size!==roles.length) throw new Error("Use distinct role colors")
   const fig={roles,panels:[],elbows:[],caption:plan.caption,accent:roles.length-1}
-  const output=plan.kind==="compare"?comparison(plan,fig):cards(plan,fig)
+  const render={compare:comparison,attention,map:cards,flow:cards}[plan.kind]
+  const output=render(plan,fig)
   if(plan.zh){
-    const translated=renderPlan({...plan,...plan.zh,zh:null})
+    const translated=renderPlan({...plan,...plan.zh,zh:null,language:"zh"})
     if(translated.height!==fig.height||translated.roles.length!==fig.roles.length){
       throw new Error("Use the same node count and geometry in both languages. Set minLines to match heights.")
     }
