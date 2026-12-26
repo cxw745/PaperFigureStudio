@@ -41,7 +41,7 @@ function adaptHue(h,s,l){
 function swatch(parent,hex,title,run){
   const button=element(parent,"button","","sw")
   button.style.background=hex
-  button.title=title+" "+hex.toUpperCase()
+  button.title=ui(title)+" "+hex.toUpperCase()
   button.setAttribute("aria-label",button.title)
   button.onclick=run
   return button
@@ -103,7 +103,7 @@ function paletteShelf(editor,fig){
   const samples=element(shelf,"div","","samples")
   const original={"原始配色":fig.defaults.colors,...fig.presets}
   function show(group){
-    for(const tab of groups.children) tab.setAttribute("aria-pressed",tab.textContent===group)
+    for(const tab of groups.children) tab.setAttribute("aria-pressed",tab.textContent===ui(group))
     samples.replaceChildren()
     function palette(name,values){
       const colors=values.map(value=>value.toLowerCase())
@@ -129,7 +129,7 @@ function paletteShelf(editor,fig){
   }
   const importer=element(shelf,"div","","actions")
   const link=element(importer,"input")
-  link.placeholder="粘贴 Color Hunt 四色链接"
+  link.placeholder=say("Paste a Color Hunt URL","粘贴 Color Hunt 四色链接")
   link.setAttribute("aria-label",link.placeholder)
   const parse=element(importer,"button","读取","mini")
   const preview=element(shelf,"div","","quick")
@@ -137,11 +137,11 @@ function paletteShelf(editor,fig){
     const match=link.value.trim().match(/^(?:https?:\/\/(?:www\.)?colorhunt\.co\/palette\/)?([0-9a-f]{24})\/?(?:[?#].*)?$/i)
     preview.replaceChildren()
     if(!match){
-      preview.textContent="请使用 colorhunt.co/palette/ 开头的四色链接。"
+      preview.textContent=say("Use a colorhunt.co/palette/ URL.","请使用 colorhunt.co/palette/ 开头的四色链接。")
       return
     }
     const id=match[1].toLowerCase()
-    for(const hex of huntColors(id)) swatch(preview,hex,"应用到所选组件",()=>setTone(fig,hex))
+    for(const hex of huntColors(id)) swatch(preview,hex,say("Use on selection","应用到所选组件"),()=>setTone(fig,hex))
     element(preview,"button","适配整图","mini").onclick=()=>{
       changeStyle(s=>s.colors=adaptHunt(fig,id),true,false)
       refreshHarmony(fig)
@@ -151,7 +151,7 @@ function paletteShelf(editor,fig){
   element(shelf,"p","整图方案会改所有组件。导入后点单个原色只改所选组件。")
   const refs=element(shelf,"div","","actions")
   for(const [name,url] of [["Color Hunt","https://colorhunt.co/"],["配色原理","https://www.sessions.edu/color-calculator/"],["文字对比度","https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"]]){
-    const a=element(refs,"a",name+" ↗")
+    const a=element(refs,"a",ui(name)+" ↗")
     Object.assign(a,{href:url,rel:"noreferrer",target:"_blank"})
   }
   shelf.addEventListener("toggle",()=>{if(shelf.open&&!groups.querySelector("[aria-pressed=true]")) show("论文灵感")})
@@ -162,8 +162,8 @@ function drawWheel(fig,host){
   const [base,sat,light]=hsl(source)
   const self=fig.target===s.primary
   const head=element(host,"div","","matchHeader")
-  element(head,"b",self?"主色 · "+fig.roles[s.primary].name:fig.roles[s.primary].name+" → "+fig.roles[fig.target].name)
-  element(head,"small",self?"点其他组件看搭配":"点色块只改「"+fig.roles[fig.target].name+"」")
+  element(head,"b",self?say("Base · ","主色 · ")+fig.roles[s.primary].name:fig.roles[s.primary].name+" → "+fig.roles[fig.target].name)
+  element(head,"small",self?say("Pick another component","点其他组件看搭配"):say("Apply to selection","点色块只改「"+fig.roles[fig.target].name+"」"))
   if(self||sat<2){
     if(sat<2) element(host,"p","灰色没有明确色相。可先选一个有色主色。")
     const row=element(host,"div","","quick")
@@ -185,7 +185,7 @@ function drawWheel(fig,host){
   const center=element(wheel,"div","","core")
   center.style.background=source
   center.style.color=contrast(source,"#ffffff")>4.5?"white":"#101820"
-  center.append("主色",document.createElement("br"),Math.round(base)%360+"°")
+  center.append(say("Base","主色"),document.createElement("br"),Math.round(base)%360+"°")
   for(const d of [0,90,180,270]) place(element(wheel,"small",d===270?"−90°":d+"°"),d,d%180===0?50:52)
   const apply=(angle,hex,title)=>{
     const action=()=>setTone(fig,hex)
@@ -197,12 +197,12 @@ function drawWheel(fig,host){
   const candidates=[]
   for(const [angle,name] of rows){
     const row=element(pairs,"div","","pickLine")
-    element(row,"span",(angle===0||angle===180?"":"±")+angle+"° "+name)
+    element(row,"span",(angle===0||angle===180?"":"±")+angle+"° "+ui(name))
     for(const sign of [-1,1]){
       const delta=angle*sign
       const tone=angle===0?light+sign*14:light
       const hex=adaptHue(base+delta,limit(sat,20,65),tone)
-      const title=angle===0?(sign===1?"同色较亮":"同色较暗"):name+" "+(delta>0?"+":"")+delta+"°"
+      const title=angle===0?ui(sign===1?"同色较亮":"同色较暗"):ui(name)+" "+(delta>0?"+":"")+delta+"°"
       if(angle===180&&sign===1) continue
       const run=angle===0&&sign===1?()=>setTone(fig,hex):apply(delta,hex,title)
       const option=swatch(row,hex,title,run)
@@ -219,8 +219,8 @@ function drawWheel(fig,host){
     ??candidates.find(c=>c.angle===preferred[0])
   const quick=element(wheel,"button","","topPick")
   element(quick,"i").style.background=pick.hex
-  quick.append("推荐 · "+(pick.angle===180?"互补 180°":pick.title))
-  quick.title="应用到"+fig.roles[fig.target].name+" "+pick.hex
+  quick.append(say("Try · ","推荐 · ")+(pick.angle===180?ui("互补")+" 180°":pick.title))
+  quick.title=say("Apply to ","应用到")+fig.roles[fig.target].name+" "+pick.hex
   quick.onclick=pick.run
 }
 function refreshHarmony(fig){
@@ -229,7 +229,7 @@ function refreshHarmony(fig){
   for(const row of get("editor").querySelectorAll(".role")){
     const i=Number(row.dataset.role)
     const pin=row.querySelector(".mainColor")
-    pin.textContent=i===s.primary?"✓ 主色":"设主色"
+    pin.textContent=i===s.primary?say("✓ Base","✓ 主色"):say("Set base","设主色")
     pin.setAttribute("aria-pressed",i===s.primary)
     row.classList.toggle("chosen",i===fig.target)
     row.querySelector(".roleName").setAttribute("aria-pressed",i===fig.target)
@@ -246,7 +246,7 @@ function refreshHarmony(fig){
   drawWheel(fig,wheelBox)
   const values=hsl(s.colors[fig.target])
   values.push(s.transparency[fig.target])
-  get("adjustName").textContent=fig.roles[fig.target].name+" · 微调"
+  get("adjustName").textContent=fig.roles[fig.target].name+say(" · Adjust"," · 微调")
   host.querySelectorAll(".tune").forEach((row,i)=>{
     const value=Math.round(values[i])
     const input=row.querySelector("input")
@@ -259,7 +259,7 @@ function refreshHarmony(fig){
   const ratio=contrast(colorMix(target,opacity),"#ffffff")
   const hint=get("ratio")
   hint.className="miniTip"+(ratio<4.5?" low":"")
-  hint.textContent="白底对比度 "+ratio.toFixed(2)+"∶1"+(ratio<4.5?"，小字建议加深或降低透明度。":"")
+  hint.textContent=say("Contrast on white ","白底对比度 ")+ratio.toFixed(2)+"∶1"+(ratio<4.5?say(". Darken or reduce transparency for small text.","，小字建议加深或降低透明度。"):"")
   updateSelection()
 }
 function addAdjustments(parent,fig){
@@ -283,7 +283,7 @@ function addAdjustments(parent,fig){
     element(row,"span",label)
     const input=element(row,"input")
     Object.assign(input,{type:"range",min:0,max})
-    input.setAttribute("aria-label",label)
+    input.setAttribute("aria-label",ui(label))
     element(row,"output")
     const buttons=element(row,"div")
     let initial=null
@@ -322,7 +322,7 @@ function addInk(editor,fig){
   const picker=element(controls,"input")
   picker.type="color"
   picker.value=fig.style.ink??"#242932"
-  picker.setAttribute("aria-label","文字颜色")
+  picker.setAttribute("aria-label",say("Text color","文字颜色"))
   const hint=element(box,"p","","miniTip")
   const select=(value,remember=true)=>{
     changeStyle(s=>s.ink=value,remember,false)
@@ -332,7 +332,7 @@ function addInk(editor,fig){
     const ink=fig.style.ink
     picker.value=ink??"#242932"
     for(const b of controls.querySelectorAll("button")) b.setAttribute("aria-pressed",b.dataset.color===(ink??""))
-    hint.textContent=ink?ink.toUpperCase()+" · 白底对比度 "+contrast(ink,"#ffffff").toFixed(2)+"∶1":"保留原有文字配色和反白编号"
+    hint.textContent=ink?ink.toUpperCase()+say(" · Contrast on white "," · 白底对比度 ")+contrast(ink,"#ffffff").toFixed(2)+"∶1":say("Keep original text colors and white labels.","保留原有文字配色和反白编号")
     hint.classList.toggle("low",Boolean(ink&&contrast(ink,"#ffffff")<4.5))
   }
   let first=true
@@ -360,7 +360,7 @@ function addGroundPresets(editor,fig){
     const shape=element(button,"span","","shape")
     shape.style.background=base??(tint?colorMix(fig.style.colors[fig.style.primary],tint):page)
     shape.style.border="1px solid #c8d3da"
-    button.append(name)
+    button.append(ui(name))
     button.onclick=()=>changeStyle(s=>{
       s.paperColor=page
       s.tint=tint
@@ -374,7 +374,7 @@ function groundQuick(editor,fig,i){
   const source=fig.style.colors[i<0?fig.style.primary:fig.panels[i].role]
   const options=[["白","#ffffff"],["冷灰","#f2f5f8"],["暖白","#fcf7ed"],["蓝","#ebf2fa"],["紫","#f1edf8"],["粉","#faebeb"],["青","#ebf6f4"],["随色 5%",colorMix(source,5)],["随色 12%",colorMix(source,12)]]
   for(const [label,color] of options){
-    swatch(group,color,(i<0?"画布":fig.panels[i].name)+" "+label,()=>changeStyle(s=>{
+    swatch(group,color,(i<0?say("Canvas","画布"):fig.panels[i].name)+" "+say(ui(label).replace("随色 ","Tint "),label),()=>changeStyle(s=>{
       if(i<0) s.paperColor=color
       else{
         s.enabled[i]=true

@@ -1,5 +1,17 @@
 {
   "kind":"compare",
+  "zh":{
+    "title":"RAG 在哪一步合并不同文档的证据？",
+    "label":"文档证据聚合",
+    "note":"用矩阵标出两种聚合顺序",
+    "nodes":[
+      {"name":"检索","query":"输入一个问题","index":"检索得分最高的文档","unit":"候选文档","detail":"每篇文档都带有一个检索权重。"},
+      {"name":"RAG-Sequence","order":"先相乘，再加权","intermediate":"文档下的序列似然","combine":"对文档加权求和","detail":"先用每篇文档给完整答案打分，再合并各文档下的序列得分。"},
+      {"name":"RAG-Token","order":"先加权，再相乘","intermediate":"词元概率","combine":"将各位置的概率相乘","detail":"先在每个词元位置合并文档证据，再将各位置的概率相乘。"}
+    ],
+    "legend":"行表示文档，列表示词元位置，单元格表示词元的条件概率。此处以三篇文档、三个词元位置为例。",
+    "caption":"两条路径对同一个候选答案打分。框线表示先合并哪些单元格，加权求和时使用检索权重。"
+  },
   "kicker":"LEWIS ET AL.   /   NEURIPS 2020     ·     § 2.1",
   "title":"When does RAG combine evidence from different passages?",
   "sourceTerms":["RAG-Sequence","RAG-Token","marginalize"],

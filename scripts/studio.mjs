@@ -30,11 +30,24 @@ function loadLibrary(){
   return data
 }
 
-function createIndex(){
-  if(existsSync(index)) return
-  const app=asset("studio.js")+"\n"+asset("harmony.js")
+function createIndex(upgrade=false){
+  if(!upgrade && existsSync(index)) return
+  const app=["locale.js","studio.js","harmony.js","compare.js"].map(asset).join("\n")
   const html=asset("review.html").replace("// REVIEW_STUDIO",()=>app)
-  writeFileSync(index,html,{flag:"wx"})
+  if(!existsSync(index)){
+    writeFileSync(index,html,{flag:"wx"})
+    return
+  }
+  const previous=read(index)
+  if(previous===html) return
+  if(!previous.includes("window.figureCatalog") || !previous.includes("Paper Figure Studio")) throw new Error("Unrecognized page")
+  const backup=join(out,".backups")
+  mkdirSync(backup,{recursive:true})
+  const uid=randomUUID()
+  writeFileSync(join(backup,"viewer-"+uid+".bak"),previous,{flag:"wx"})
+  const staged=index+"."+uid
+  writeFileSync(staged,html,{flag:"wx"})
+  renameSync(staged,index)
 }
 
 function prepareFile(path){
@@ -70,7 +83,8 @@ function append(library,{fig,plan}){
   const previous=library.entries.filter(e=>e.group===group).at(-1)
   const label=values.label??previous?.label??plan?.title??"Figure "+group
   const note=values.note??""
-  const digest=createHash("sha256").update(JSON.stringify({fig,label,note})).digest("hex")
+  const translations=plan?.zh?{zh:{label:plan.zh.label,note:plan.zh.note}}:undefined
+  const digest=createHash("sha256").update(JSON.stringify({fig,label,note,translations})).digest("hex")
   if(previous?.digest===digest){
     console.log("Unchanged. "+index)
     return
@@ -90,14 +104,19 @@ function append(library,{fig,plan}){
   const data="window.figureSnapshots["+JSON.stringify(uid)+"] = "+JSON.stringify(fig)+"\n"
   writeFileSync(join(pending,"snapshot.js"),data)
   renameSync(pending,target)
-  library.entries.push({uid,group,version,label,note,digest,file:dir+"/snapshot.js",date:new Date().toISOString().slice(0,10)})
+  library.entries.push({uid,group,version,label,note,translations,digest,file:dir+"/snapshot.js",date:new Date().toISOString().slice(0,10)})
   const staged=catalogPath+"."+uid
   writeFileSync(staged,prefix+JSON.stringify(library,null,2)+"\n",{flag:"wx"})
   renameSync(staged,catalogPath)
   console.log("Figure "+group+" v"+version+" → "+index)
 }
 
-if(command==="list"){
+if(command==="upgrade"){
+  if(!existsSync(catalogPath)) throw new Error("Select an existing workspace with --out")
+  loadLibrary()
+  createIndex(true)
+  console.log(index)
+}else if(command==="list"){
   for(const e of loadLibrary().entries) console.log(e.group,"v"+e.version,e.label,e.note,dirname(e.file))
 }else if(input && ["add","paper"].includes(command)){
   let source
@@ -115,7 +134,7 @@ if(command==="list"){
     rmdirSync(lock)
   }
 }else{
-  console.log("node scripts/studio.mjs paper FILE [--plan diagram.json] | add PLAN_OR_PNG | list")
+  console.log("node scripts/studio.mjs paper FILE [--plan diagram.json] | add PLAN_OR_PNG | list | upgrade")
   console.log("  --out figures --paper TITLE --figure 1 --label NAME --note CHANGE")
   if(command && command!=="help") process.exitCode=1
 }

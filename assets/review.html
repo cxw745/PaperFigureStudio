@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paper Figure Studio</title>
@@ -145,15 +145,40 @@ section{min-width:0}
 #viewport{height:calc(100vh - 285px)}
 #viewport canvas{border-radius:2px}
 #error{color:#a03824;padding:10px 18px}
+#language{font:inherit;background:white;color:#17344a;cursor:pointer;border:1px solid #c8d8e0;border-radius:8px;padding:7px}
+#compare{margin-left:auto;color:#005f59;background:#edf8f6;border-color:#b4dcd5;font-weight:600;font-size:13px;padding:5px 11px}
+#compare:hover{background:#dbf0ed}
+#comparison{width:min(96vw,1720px);max-width:100%;padding:0;border:0;border-radius:12px;background:#edf2f6;color:#17344a}
+#comparison::backdrop{background:#132c40a8}
+#comparison .row{padding:13px 20px;background:white;border-bottom:1px solid #d9e4ec}
+#comparison h2{font-size:18px}
+#pairViews{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+#pairViews figure{display:flex;flex-direction:column;background:white;border:1px solid #d6dfe7;border-radius:9px;margin:0;min-width:0;overflow:hidden}
+#pairViews figcaption{display:flex;align-items:center;gap:10px;padding:12px;flex-wrap:wrap;border-bottom:1px solid #edf0f3}
+#pairViews b{font-size:12px;letter-spacing:.7px;color:#3f5770;padding:4px 8px;background:#edf1f5;border-radius:4px}
+#pairViews figure:last-child b{color:#006e68;background:#def3ef}
+#pairViews img{width:100%;height:auto;max-height:69vh;object-fit:contain;margin:auto}
+html[lang=en] #panelTabs button{font-size:13px;padding:7px 4px}
+html[lang=en] #background{flex:1.5}
+html[lang=en] #editor .mainColor{font-size:11px;width:69px}
+html[lang=en] #editor .roleName{overflow-wrap:anywhere;white-space:normal;font-size:12px}
+html[lang=en] .matchHeader{flex-wrap:wrap}
+html[lang=en] .pickLine{font-size:11px;grid-template-columns:minmax(0,1fr) 23px 23px}
+html[lang=en] .tune{grid-template-columns:80px minmax(40px,1fr) 32px auto}
+html[lang=en] .tune button{font-size:11px;padding:3px}
+html[lang=en] #editor .pair button{font-size:12px}
+html[lang=en] .samples button{white-space:normal}
+@media(max-width:1080px){#pairViews{grid-template-columns:1fr}#pairViews img{max-height:none}}
 @media(max-width:940px){#viewport{height:46vh}}
 </style>
 <header>
   <h1>Paper Figure Studio<span id="paper"></span></h1>
-  <nav id="tabs" aria-label="选择图稿"></nav>
+  <nav id="tabs" aria-label="Figures"></nav>
   <div class="actions">
-    <button id="copy">复制批注</button>
-    <button id="svgSave" hidden>下载 SVG</button>
-    <button class="primary" id="save">导出批注 PNG</button>
+    <select id="language" aria-label="Language"><option value="en">English</option><option value="zh">中文</option></select>
+    <button id="copy">Copy notes</button>
+    <button id="svgSave" hidden>Save SVG</button>
+    <button class="primary" id="save">Export PNG</button>
   </div>
 </header>
 <p id="error" hidden role="alert"></p>
@@ -161,45 +186,55 @@ section{min-width:0}
   <section>
     <div class="versionBar">
       <strong id="figureName"></strong>
-      <select id="versions" aria-label="选择版本"></select>
+      <select id="versions" aria-label="Version"></select>
       <span id="revisionNote"></span>
+      <button hidden id="compare">Before &amp; after</button>
     </div>
     <div class="tools">
       <div class="actions" id="modes">
-        <button data-mode="circle" aria-pressed="true">◯　圈选</button>
-        <button data-mode="pin">⊙　标点</button>
-        <button data-mode="arrow">↗　箭头</button>
-        <button data-mode="pen">〰　画笔</button>
+        <button data-mode="circle" aria-pressed="true">◯ Circle</button>
+        <button data-mode="pin">⊙ Pin</button>
+        <button data-mode="arrow">↗ Arrow</button>
+        <button data-mode="pen">〰 Pen</button>
       </div>
       <div class="actions">
-        <button id="undo">撤销</button><button id="redo">重做</button>
-        <button id="minus" aria-label="缩小">−</button>
-        <button id="fit" title="恢复适合窗口大小">适应窗口</button>
-        <button id="plus" aria-label="放大">＋</button>
+        <button id="undo">Undo</button><button id="redo">Redo</button>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="fit" title="Fit to window">Fit</button>
+        <button id="plus" aria-label="Zoom in">＋</button>
       </div>
     </div>
-    <div id="viewport"><canvas aria-label="在图上点击或拖动添加批注"></canvas></div>
+    <div id="viewport"><canvas aria-label="Click or drag to annotate"></canvas></div>
     <p id="figureCaption"></p>
     <p class="hint" id="hint"></p>
   </section>
   <aside>
     <div id="panelTabs" hidden>
-      <button id="colors">配色</button>
-      <button id="layout">样式</button>
-      <button id="background">底色</button>
-      <button id="comments">批注</button>
+      <button id="colors">Colors</button>
+      <button id="layout">Style</button>
+      <button id="background">Background</button>
+      <button id="comments">Notes</button>
     </div>
     <div id="editor" hidden></div>
     <div id="notePane">
-      <div class="row"><h2>修改意见</h2><small id="count"></small></div>
+      <div class="row"><h2 id="noteTitle">Feedback</h2><small id="count"></small></div>
       <div id="notes"></div>
     </div>
     <footer>
-    <p id="guide">导出当前图和对应意见，发回对话即可。也可复制带位置的批注，直接粘贴。</p>
-      <small id="status" role="status">批注只保存在本浏览器。</small>
+    <p id="guide"></p>
+      <small id="status" role="status"></small>
     </footer>
   </aside>
 </main>
+<dialog id="comparison" aria-labelledby="compareTitle">
+  <div class="row"><h2 id="compareTitle"></h2>
+    <div class="actions">
+      <button id="byVersion">Versions</button>
+      <button id="byStyle">Original vs. styled</button>
+    </div>
+    <button id="closeCompare">Close</button></div>
+  <div id="pairViews"></div>
+</dialog>
 <script src="./catalog.js"></script>
 <script>
 const {paper,entries,key} = window.figureCatalog
@@ -210,12 +245,6 @@ document.title=paper+" · Paper Figure Studio"
 const board = document.querySelector("canvas")
 const viewport = get("viewport")
 const red = "#cb3b27"
-const hints = {
-  circle:"拖动圈出要改的部分，或单击标记一个点。编号会对应右侧的意见。",
-  pin:"点击需要调整的位置，填写对应编号的修改意见。",
-  arrow:"从起点拖到终点，标明连线方向或希望移到的位置。",
-  pen:"拖动画出希望的走线或修改范围，松开后写下意见。"
-}
 let active = 0
 let mode = "circle"
 let zoom = 1
@@ -224,7 +253,7 @@ let storage
 try {
   storage = window.localStorage
 } catch (error) {
-  get("status").textContent = "本浏览器不支持本地保存，请离开前导出。"
+  storage=null
 }
 const storageKey=index=>key+":"+entries[index].uid
 const marks = () => figures[active].marks
@@ -235,16 +264,16 @@ function persist(){
   if(!storage) return
   try {
     storage.setItem(storageKey(active),JSON.stringify({marks:marks(),style:current().style}))
-    get("status").textContent="已保存在本浏览器。"
+    get("status").textContent=say("Saved in this browser.","已保存在本浏览器。")
   } catch(error) {
-    get("status").textContent="本地保存失败，请导出 PNG。"
+    get("status").textContent=say("Local save failed. Export a PNG.","本地保存失败，请导出 PNG。")
   }
 }
 function fit(){
   const scale = Math.min((viewport.clientWidth-30)/board.width,(viewport.clientHeight-30)/board.height)
   board.style.width = board.width * scale * zoom + "px"
   board.style.height = board.height * scale * zoom + "px"
-  get("fit").textContent = zoom === 1 ? "适应窗口" : Math.round(zoom*100)+"% · 复位"
+  get("fit").textContent = zoom === 1 ? say("Fit","适应窗口") : Math.round(zoom*100)+"% · "+say("Reset","复位")
 }
 function selectFigure(index){
   active = index
@@ -254,14 +283,15 @@ function selectFigure(index){
   board.height = current().image.naturalHeight
   const entry=entries[index]
   for(const tab of get("tabs").children) tab.setAttribute("aria-pressed",tab.dataset.group===entry.group)
-  get("figureName").textContent=entry.label
-  get("revisionNote").textContent=entry.note
+  get("figureName").textContent=current().labels.label
+  get("revisionNote").textContent=current().labels.note
+  get("compare").hidden=groups.get(entry.group).length<2&&!current().svg
   get("figureCaption").textContent=current().caption??""
   const versions=get("versions")
   versions.replaceChildren()
   for(const i of groups.get(entry.group)){
     const version=entries[i]
-    const option=new Option("v"+version.version+(i===groups.get(entry.group)[0]?" · 最新":"")+"  "+version.date,i)
+    const option=new Option("v"+version.version+(i===groups.get(entry.group)[0]?say(" · Latest"," · 最新"):"")+"  "+version.date,i)
     option.title=version.note
     versions.add(option)
   }
@@ -334,19 +364,21 @@ function refresh(){
   paint()
   get("undo").disabled=!marks().length
   get("redo").disabled=!current().removed.length
-  get("count").textContent=marks().length+" 条"
+  get("count").textContent=marks().length+say(marks().length===1?" note":" notes"," 条")
   get("notes").replaceChildren()
   if(!marks().length){
-    get("notes").innerHTML='<p class="empty">在图上点一下或圈出一处，每个编号都可以单独写意见。</p>'
+    element(get("notes"),"p",say("Click or circle anything on the figure to leave a numbered note.","在图上点一下或圈出一处，每个编号都可以单独写意见。"),"empty")
   }
   marks().forEach((mark,i)=>{
     const card=document.createElement("div")
     card.className="note"
-    card.innerHTML='<div class="row"><span class="badge"></span><button>删除</button></div><textarea rows="2" placeholder="这里希望怎么改？"></textarea>'
+    card.innerHTML='<div class="row"><span class="badge"></span><button></button></div><textarea rows="2"></textarea>'
+    card.querySelector("button").textContent=say("Delete","删除")
     card.querySelector(".badge").textContent=i+1
     card.querySelector("button").onclick=()=>removeAt(i)
     const field=card.querySelector("textarea")
-    field.setAttribute("aria-label","修改意见 "+(i+1))
+    field.placeholder=say("What should change here?","这里希望怎么改？")
+    field.setAttribute("aria-label",say("Note ","修改意见 ")+(i+1))
     field.value=mark.text
     field.oninput=()=>{
       mark.text=field.value
@@ -407,10 +439,9 @@ for(const button of get("modes").children){
   button.onclick=()=>{
     mode=button.dataset.mode
     for(const other of get("modes").children) other.setAttribute("aria-pressed",other===button)
-    get("hint").textContent=hints[mode]
+    get("hint").textContent=modeHint()
   }
 }
-get("hint").textContent=hints[mode]
 get("minus").onclick=()=>{
   zoom=Math.max(1,zoom-0.25)
   fit()
@@ -429,19 +460,18 @@ function coordinates([x,y]){
   return "("+x+", "+y+")"
 }
 get("copy").onclick=async()=>{
-  const names={circle:"圈选",pin:"标点",arrow:"箭头",pen:"画笔"}
-  const lines=[paper+" · "+current().name+"，原图 "+board.width+"×"+board.height+"，左上角为原点"]
+  const lines=[paper+" · "+figureLabel(entries[active].group)+" · "+current().name+say(", image ","，原图 ")+board.width+"×"+board.height+say(", origin at top left","，左上角为原点")]
   if(current().svg) lines.push(...styleLines(current()))
   marks().forEach((mark,i)=>{
     const step=Math.max(1,Math.ceil(mark.points.length/12))
     const points=mark.points.filter((p,j)=>j%step===0||j===mark.points.length-1)
-    lines.push((i+1)+". "+names[mark.mode]+" "+points.map(coordinates).join(" → ")+" "+mark.text)
+    lines.push((i+1)+". "+toolName(mark.mode)+" "+points.map(coordinates).join(" → ")+" "+mark.text)
   })
   try{
     await navigator.clipboard.writeText(lines.join("\n"))
-    get("status").textContent="已复制当前图批注，可粘贴到对话。"
+    get("status").textContent=say("Copied. Paste into your agent chat.","已复制当前图批注，可粘贴到对话。")
   }catch(error){
-    window.prompt("请复制批注",lines.join("\n"))
+    window.prompt(say("Copy these notes","请复制批注"),lines.join("\n"))
   }
 }
 // 导出时按原图尺寸绘制，右侧保留完整文字。
@@ -452,7 +482,7 @@ get("save").onclick=()=>{
   ctx.font=font
   const blocks=marks().map(mark=>{
     const lines=[""]
-    for(const char of mark.text||"见图中标记"){
+    for(const char of mark.text||say("See mark","见图中标记")){
       if(char==="\n"||ctx.measureText(lines.at(-1)+char).width>360) lines.push("")
       if(char!=="\n") lines[lines.length-1]+=char
     }
@@ -483,7 +513,7 @@ get("save").onclick=()=>{
     })
   }
   const link=document.createElement("a")
-  link.download=paper+"-"+current().name+"-批注.png"
+  link.download=paper+"-"+current().name+say("-notes.png","-批注.png")
   link.href=output.toDataURL("image/png")
   link.click()
 }
@@ -497,13 +527,13 @@ async function loadEntry(index){
   await new Promise((resolve,reject)=>{
     const script=document.createElement("script")
     script.onload=resolve
-    script.onerror=()=>reject(new Error("无法读取 "+entry.file))
+    script.onerror=()=>reject(new Error(say("Unable to load ","无法读取 ")+entry.file))
     script.src=entry.file
     document.head.append(script)
   })
-  const fig=window.figureSnapshots[entry.uid]
+  const fig=structuredClone(window.figureSnapshots[entry.uid])
   const saved=JSON.parse(storage?.getItem(storageKey(index))??"{}")
-  fig.name=entry.label+" · v"+entry.version
+  localizeFigure(fig,entry)
   fig.marks=saved.marks??[]
   fig.removed=[]
   if(fig.svg && fig.roles?.length){
@@ -521,8 +551,7 @@ async function navigate(index){
   const ticket=++requested
   get("error").hidden=true
   try{
-    if(!loading.has(index)) loading.set(index,loadEntry(index))
-    await loading.get(index)
+    await ensureEntry(index)
     if(ticket!==requested) return
     versionsSeen.set(entries[index].group,index)
     selectFigure(index)
@@ -539,12 +568,11 @@ function init(){
   })
   for(const [group,indices] of groups){
     const tab=document.createElement("button")
-    tab.textContent="图 "+group+" · "+indices.length+" 个版本"
     tab.dataset.group=group
-    tab.title=entries[indices[0]].label
     tab.onclick=()=>navigate(versionsSeen.get(group)??indices[0])
     get("tabs").append(tab)
   }
+  localizePage()
   get("versions").onchange=e=>navigate(Number(e.target.value))
   navigate(entries.length-1)
 }

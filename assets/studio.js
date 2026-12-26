@@ -30,7 +30,7 @@ const colorMix = (hex,percent) => {
 }
 function prepareStudio(fig, savedStyle){
   const xml = new DOMParser().parseFromString(fig.svg,"image/svg+xml")
-  if(xml.querySelector("parsererror")) throw new Error("无法解析 "+fig.name)
+  if(xml.querySelector("parsererror")) throw new Error(say("Cannot parse ","无法解析 ")+fig.name)
   const root=xml.documentElement
   root.setAttribute("width",fig.width)
   root.setAttribute("height",fig.height)
@@ -59,7 +59,7 @@ function prepareStudio(fig, savedStyle){
   fig.presets??={}
   fig.elbows=(fig.elbows??[]).map(([prefix,...points])=>{
     const matches=[...root.querySelectorAll("path")].filter(p=>p.getAttribute("d")?.startsWith(prefix))
-    if(matches.length!==1) throw new Error("无法唯一定位转角 "+prefix)
+    if(matches.length!==1) throw new Error(say("Expected a unique elbow path ","无法唯一定位转角 ")+prefix)
     return {path:matches[0],points}
   })
   fig.rects=fig.panels.map(panel=>{
@@ -165,6 +165,20 @@ async function renderFigure(fig){
 }
 function styleLines(fig){
   const s=fig.style
+  if(language==="en"){
+    const lines=["Colors  "+fig.roles.map((r,i)=>r.name+" "+s.colors[i].toUpperCase()).join(", ")]
+    lines.push("Base  "+fig.roles[s.primary].name+" "+s.colors[s.primary]+" | Text "+(s.ink??"original"))
+    lines.push("Transparency  "+fig.roles.map((r,i)=>r.name+" "+s.transparency[i]+"%").join(", "))
+    if(fig.panels.length){
+      const panels=fig.panels.map((p,i)=>p.name+" "+(s.enabled[i]?s.backs[i]??"auto":"off"))
+      lines.push("Canvas "+s.paperColor+" | "+panels.join(" | "))
+      lines.push("Panel tint "+s.tint+"% | Border "+s.edge+" "+ui(s.outline)+" | Radius "+s.radius+" | "+(ui(s.decoration)||"No accents"))
+      if(fig.elbows.length) lines.push("Connector radius "+s.bend)
+      if(fig.root.querySelector("#review-badges,.pf-badges")) lines.push(s.badges?"Numbered badges":"Plain numbering")
+      if(fig.root.querySelector("#review-lines,.pf-lines")) lines.push(s.lines?"Show title rules":"Hide title rules")
+    }
+    return lines
+  }
   const lines=["配色　"+fig.roles.map((role,i)=>role.name+" "+s.colors[i].toUpperCase()).join("，")]
   lines.push("主色　"+fig.roles[s.primary].name+" "+s.colors[s.primary]+"｜文字 "+(s.ink??"跟随原图"))
   lines.push("透明度　"+fig.roles.map((role,i)=>role.name+" "+s.transparency[i]+"%").join("，"))
@@ -186,8 +200,8 @@ function setupStudio(){
   get("layout").hidden=!fig.panels?.length
   get("background").hidden=!fig.panels?.length
   get("svgSave").hidden=!fig.svg
-  get("copy").textContent=fig.svg?"复制配色与批注":"复制批注"
-  get("guide").textContent=fig.svg?"复制配色与批注发回对话，或下载无批注的 SVG。":"导出当前图和对应意见，发回对话即可。"
+  get("copy").textContent=fig.svg?say("Copy settings & notes","复制配色与批注"):say("Copy notes","复制批注")
+  get("guide").textContent=fig.svg?say("Paste settings and notes into your agent chat. SVG excludes notes.","复制配色与批注发回对话，或下载无批注的 SVG。"):say("Export the annotated figure and send it to your agent.","导出当前图和对应意见，发回对话即可。")
   showPane(fig.svg?"colors":"comments")
 }
 function changeStyle(edit,remember=true,redraw=true){
@@ -220,7 +234,7 @@ function updateSelection(){
 }
 function element(parent,type,text,className){
   const item=document.createElement(type)
-  if(text) item.textContent=text
+  if(text) item.textContent=ui(text)
   if(className) item.className=className
   parent.append(item)
   return item
@@ -239,7 +253,7 @@ function addPalettes(editor,fig){
     const input=element(row,"input")
     input.type="color"
     input.id="tone"+i
-    input.setAttribute("aria-label",role.name+"选色")
+    input.setAttribute("aria-label",role.name+say(" color","选色"))
     input.value=fig.style.colors[i]
     const target=element(row,"button",role.name,"roleName")
     target.setAttribute("aria-label",role.name)
@@ -249,12 +263,12 @@ function addPalettes(editor,fig){
     }
     const hex=element(row,"input")
     hex.type="text"
-    hex.setAttribute("aria-label",role.name+"色号")
+    hex.setAttribute("aria-label",role.name+say(" hex","色号"))
     hex.pattern="#?[0-9A-Fa-f]{6}"
     hex.maxLength=7
     hex.value=input.value.toUpperCase()
     const primary=element(row,"button","","mainColor")
-    primary.setAttribute("aria-label","将"+role.name+"设为主色")
+    primary.setAttribute("aria-label",say("Set "+role.name+" as base","将"+role.name+"设为主色"))
     primary.onclick=()=>{
       if(fig.style.primary===i) return
       if(fig.target===i) fig.target=fig.style.primary
@@ -273,7 +287,7 @@ function addPalettes(editor,fig){
     hex.onchange=()=>{
       if(!hex.value || !hex.validity.valid){
         hex.value=input.value.toUpperCase()
-        get("status").textContent="请填写六位十六进制色号。"
+        get("status").textContent=say("Enter a six-digit hex code.","请填写六位十六进制色号。")
         return
       }
       input.value="#"+hex.value.replace("#","").toLowerCase()
@@ -295,7 +309,7 @@ function toggle(parent,title,checked,update){
   const input=element(label,"input")
   input.type="checkbox"
   input.checked=checked
-  label.append(title)
+  label.append(ui(title))
   input.onchange=()=>changeStyle(s=>update(s,input.checked),true,false)
 }
 function slider(parent,fig,field,title,max,step,unit=""){
@@ -303,7 +317,7 @@ function slider(parent,fig,field,title,max,step,unit=""){
   element(label,"span",title)
   const input=element(label,"input")
   Object.assign(input,{type:"range",min:0,max,step,value:fig.style[field]})
-  input.setAttribute("aria-label",title)
+  input.setAttribute("aria-label",ui(title))
   const value=element(label,"output",input.value+unit)
   let first=true
   input.oninput=()=>{
@@ -326,7 +340,7 @@ function addBackground(editor,fig){
     const input=element(row,"input","","swatch")
     input.type="color"
     input.id="back"+i
-    input.setAttribute("aria-label",label)
+    input.setAttribute("aria-label",ui(label))
     input.value=i<0?fig.style.paperColor:panelColor(fig,i)
     const code=element(row,"output",input.value.toUpperCase())
     let first=true
@@ -375,8 +389,8 @@ function addLayout(editor,fig){
     if(name==="标题分带") shape.style.borderTop="4px solid #8eb4c9"
     if(name==="左侧色条") shape.style.borderLeft="4px solid #45617c"
     if(values[6]==="灰色短划") shape.style.borderStyle="dashed"
-    if(references[name]) button.title=references[name]
-    button.append(name)
+    if(references[name]) button.title=ui(references[name])
+    button.append(ui(name))
     button.onclick=()=>changeStyle(s=>{
       const [tint,edge,radius,lines,badges,bend,outline]=values
       Object.assign(s,{tint,edge,radius,lines,badges,bend,outline})
@@ -400,8 +414,8 @@ function addLayout(editor,fig){
   const borderRow=element(editor,"div","","row divider")
   element(borderRow,"h2","分区边框")
   const select=element(borderRow,"select")
-  select.setAttribute("aria-label","边框样式")
-  for(const option of ["跟随配色",...Object.keys(outlines)]) element(select,"option",option)
+  select.setAttribute("aria-label",say("Border style","边框样式"))
+  for(const option of ["跟随配色",...Object.keys(outlines)]) element(select,"option",option).value=option
   select.value=fig.style.outline
   select.onchange=()=>changeStyle(s=>{
     s.outline=select.value

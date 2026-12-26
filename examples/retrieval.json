@@ -1,5 +1,16 @@
 {
   "kind": "flow",
+  "zh":{
+    "title":"从一个问题到多篇候选文档",
+    "label":"检索过程",
+    "note":"从输入问题到文档权重",
+    "nodes":[
+      {"name":"编码","detail":"问题编码器将输入的问题映射为稠密向量。"},
+      {"name":"检索","detail":"在文档索引中查找与问题向量内积最大的候选文档。"},
+      {"name":"加权","detail":"在候选集合内归一化检索分数，得到每篇文档的权重。"}
+    ],
+    "caption":"检索阶段示意。生成器分别读取原始输入和每篇候选文档。"
+  },
   "kicker": "LEWIS ET AL.   /   NEURIPS 2020     ·     § 2.2",
   "title": "From a question to a set of passages",
   "sourceTerms": ["DPR", "retriever", "passages"],

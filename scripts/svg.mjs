@@ -85,7 +85,7 @@ function cards(plan,fig){
   const cols=count===4?2:Math.min(3,count)
   const width=(1380-50*(cols-1))/cols
   const lines=plan.nodes.map(node=>wrap(node.detail,(width-54)/21))
-  const height=108+Math.max(4,...lines.map(group=>group.length))*29
+  const height=108+Math.max(4,plan.minLines??0,...lines.map(group=>group.length))*29
   const flow=plan.kind==="flow"
   // 多行流程按蛇形排列，读者沿箭头从上一行末尾进入下一行。
   for(const [i,node] of plan.nodes.entries()){
@@ -176,5 +176,13 @@ export function renderPlan(plan){
   })
   if(new Set(roles.map(r=>r.color.toLowerCase())).size!==roles.length) throw new Error("Use distinct role colors")
   const fig={roles,panels:[],elbows:[],caption:plan.caption,accent:roles.length-1}
-  return plan.kind==="compare"?comparison(plan,fig):cards(plan,fig)
+  const output=plan.kind==="compare"?comparison(plan,fig):cards(plan,fig)
+  if(plan.zh){
+    const translated=renderPlan({...plan,...plan.zh,zh:null})
+    if(translated.height!==fig.height||translated.roles.length!==fig.roles.length){
+      throw new Error("Use the same node count and geometry in both languages. Set minLines to match heights.")
+    }
+    output.translations={zh:translated}
+  }
+  return output
 }

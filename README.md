@@ -1,41 +1,76 @@
 # Paper Figure Studio
 
-**Give your agent a paper. Keep every figure revision in one local review page.**
+**An agent skill draws your paper figures. A local browser editor lets you review and revise them.**
 
 [中文使用说明](README.zh-CN.md) · [Download the offline demo](https://github.com/cxw745/PaperFigureStudio/releases/latest/download/figure-demo.zip) · [Agent skill](SKILL.md) · [Input format](docs/format.md)
 
-An agent reads the manuscript and draws an original diagram. You can try palettes, panel backgrounds and connector styles directly in the browser. Circle the parts that need work, type a note beside each number and send the notes back to your agent. The next revision appears under the same figure number.
+## Attach your paper and paste this into your agent
+
+Use an agent with file access and a terminal. Your agent handles setup and drawing. You only need to open the review page.
+
+~~~text
+Use https://github.com/cxw745/PaperFigureStudio with the attached paper.
+Reuse a local copy or clone the repository into a new tools directory.
+Read SKILL.md and run the workflow for me. Design an original English
+method overview from the paper's text and equations. Verify it against
+the paper, generate the editable figure and open figures/index.html.
+Give me a link to that page. Keep the manuscript unchanged and do not
+upload the paper or figures. Add future revisions to the same figure ID.
+~~~
+
+The agent must be able to access the repository or a local copy. The viewer runs offline. Check the agent provider's data policy before attaching a confidential paper.
+
+## Before and after
+
+In the first draft, readers have to infer the order of operations from three paragraphs. In the revision, row and column outlines show which probabilities RAG combines first.
+
+![Two revisions of the same figure, from text descriptions to row and column diagrams](docs/compare.png)
+
+[Download the offline demo](https://github.com/cxw745/PaperFigureStudio/releases/latest/download/figure-demo.zip), unzip it and open **index.html**. Select **Figure 2 → Before & after**. Choose **Versions** to compare adjacent drafts or **Original vs. styled** to check your edits against the original for this version.
+
+The interface and example figures open in English. Select **中文** in the top bar to switch languages. The viewer remembers your choice. It only switches figure text when the author supplies a translation.
+
+## Review a figure
 
 ![Paper Figure Studio with an original RAG comparison, two revisions of Figure 2, and a component color wheel](docs/studio.png)
 
-## Try it
-
-Unzip the [demo](https://github.com/cxw745/PaperFigureStudio/releases/latest/download/figure-demo.zip) and open **index.html** in a desktop browser. Choose Figure 2 and switch between v1 and v2. The interface currently uses Chinese labels. The figures and captions can use other languages.
-
 | Control | What to do |
 | --- | --- |
-| 配色 · Color | Choose a primary component with **设主色**, then select another component. Try the suggested hue, adjust lightness or paste a Color Hunt link under **整图色盘**. |
-| 样式 · Style | Try panel outlines, numbered headings, straight or rounded corners. Original colors are shown on first open. |
-| 底色 · Background | Set the canvas and panel backgrounds independently. |
-| 批注 · Notes | Click, draw an ellipse or arrow, or sketch a route. Each mark has a numbered note. |
-| 复制配色与批注 · Copy | Paste settings, version ID and image coordinates into your agent conversation. Nothing is sent automatically. |
-| 下载 SVG / 导出批注 PNG | Save a clean vector or a marked image with comments. A PNG input supports annotation only. |
+| Colors | Choose **Set base**, then select another component. Try a suggested hue or paste a Color Hunt link under **Figure palettes**. |
+| Style | Try panel outlines, numbered headings and square or rounded corners. |
+| Background | Set the canvas and panel backgrounds independently. |
+| Notes | Circle a region, place a pin or draw an arrow. Each mark has a numbered note. |
+| Copy settings & notes | Paste the settings, version and image coordinates into your agent chat. Nothing is sent automatically. |
+| Save SVG / Export PNG | Save a clean vector or a marked image with comments. PNG inputs support annotation only. |
 
 ![An example review with numbered comments on the matrix and final aggregation step](docs/feedback.png)
 
-## Start from your own paper
+After clicking **Copy settings & notes**, paste the result after this instruction.
 
-The recommended workflow uses an agent that can read files, write SVG or JSON, and run Node.js 20 or newer. Clone the project in your skills directory or point the agent at the local [SKILL.md](SKILL.md). For Codex, one installation option is
+~~~text
+Apply the following notes to the editable source. Keep the parts I did
+not mark. Append a revision under the same figure ID, summarize the
+changes and give me the same review link for a before-and-after check.
+~~~
+
+<details>
+<summary>See the style controls</summary>
+
+![Panel styles, heading style and connector settings](docs/styles.png)
+</details>
+
+## Agent reference
+
+Start with [SKILL.md](SKILL.md) and the [editable input format](docs/format.md). The agent reads the paper and creates the drawing plan or SVG. Node.js 20+ renders the figure and maintains the review folder.
+
+<details>
+<summary>Optional installation, commands and workspace layout</summary>
+
+For repeated use with Codex, the agent can install the skill once with the user's permission.
 
 ~~~sh
 git clone https://github.com/cxw745/PaperFigureStudio.git "$HOME/.codex/skills/paper-figure-studio"
 ~~~
-
-Start a new session in the manuscript workspace and attach the paper. A sample request follows.
-
-> Use $paper-figure-studio on this paper. Read the method text, design an original overview, and give me the local review page. Keep the manuscript unchanged.
-
-Your agent handles interpretation and creates an editable plan or SVG. The local viewer works offline. The agent you choose may use a remote model, so check its data handling before sharing private manuscripts.
 
 ### Run from the terminal
 
@@ -63,7 +98,7 @@ The standalone reader displays up to six sentences from the abstract or opening 
 node scripts/studio.mjs paper rag.pdf --plan examples/mixture-v2.json --paper RAG --out rag/figures --figure 2
 ~~~
 
-## One folder per paper
+### One folder per paper
 
 ~~~text
 figures/
@@ -77,15 +112,13 @@ figures/
 
 Keep the folder together. The page saves choices and notes per revision in browser storage when available. Export them before clearing data or switching devices. Moving the folder may change the browser's storage scope. Notes do not edit the source or travel with a copied folder. See [how to reuse a revision and prepare custom SVG inputs](docs/format.md).
 
-<details>
-<summary>See the style controls</summary>
+Upgrade an older gallery in place with `node scripts/studio.mjs upgrade --out figures`. This backs up the previous viewer and keeps the catalog, figure versions and browser storage keys.
 
-![Panel styles, heading style and connector settings](docs/styles.png)
+### Reproduce the browser test
+
+With Python Playwright and Chromium available, run `python3 tests/browser.py` from the repository root. It checks both languages, comparisons, refresh, version isolation, styling, annotations and exports.
+
 </details>
-
-## Reproduce the browser test
-
-With Python Playwright and Chromium available, run `python3 tests/browser.py` from the repository root. It uses the included example to check refresh, version isolation, styling, annotations and exports.
 
 ## Credits and license
 

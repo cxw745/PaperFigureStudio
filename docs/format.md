@@ -10,6 +10,10 @@ Use UTF-8 JSON with a short `title` and one to six `nodes`. A node needs `name` 
 
 Optional `sourceTerms` are literal phrases checked against the paper when using `paper FILE --plan PLAN`. A successful match cannot establish the correctness of the interpretation.
 
+## Translated figures
+
+The language menu switches the editor between English and Chinese. For authored plans you may add a `zh` object with a translated title, caption, full nodes array, optional version `label` and `note`, and any template-specific text. See [the bilingual grid example](../examples/mixture-v2.json). Keep roles in the same order and objects in the same positions so coordinates and styling remain meaningful. For a map or flow, increase `minLines` in the main plan if the two languages need different amounts of space. Without an authored translation the figure stays in its original language. Notes are never translated.
+
 ## A custom figure
 
 For an architecture outside the templates, supply a trusted static SVG with a `viewBox`. Keep all assets inside the file. Use explicit hexadecimal `fill` and `stroke` attributes. Avoid scripts, external assets, fonts fetched over the network and embedded HTML. Store a JSON configuration next to it.

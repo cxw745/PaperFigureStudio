@@ -1,5 +1,15 @@
 {
   "kind":"map",
+  "zh":{
+    "title":"RAG 如何给一个候选答案打分？",
+    "label":"文档证据聚合",
+    "note":"先用文字说明两种计算方式",
+    "nodes":[
+      {"name":"共同输入","detail":"两种方式都使用检索到的候选文档和每篇文档的检索权重。"},
+      {"name":"RAG-Sequence","detail":"在每篇文档下，将各位置的词元概率相乘，再对文档加权求和。"},
+      {"name":"RAG-Token","detail":"先按词元位置对文档加权求和，最后将各位置的概率相乘。"}
+    ]
+  },
   "title":"How RAG scores a proposed answer",
   "kicker":"LEWIS ET AL.   /   NEURIPS 2020     ·     § 2.1",
   "sourceTerms":["RAG-Sequence","RAG-Token"],
