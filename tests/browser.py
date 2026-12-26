@@ -293,8 +293,8 @@ def check_pairs(browser, root):
         page.locator("#variantCount").get_by_text(f"{i} / 4", exact=True).wait_for()
         page.locator("#figureName").get_by_text(stage, exact=False).wait_for()
 
-    slot(1, "直接版 · 初稿")
-    for stage in ["初稿", "优化稿"]:
+    slot(1, "直接版 · 样式 1")
+    for stage in ["样式 1", "样式 2"]:
         for i in range(1, 5):
             slot(i, stage)
             assert page.locator("#notes textarea").count() == 0
@@ -305,21 +305,41 @@ def check_pairs(browser, root):
             page.keyboard.press("ArrowRight")
         slot(1, stage)
         page.locator("#toggleControl").click()
-    slot(1, "初稿")
+    slot(1, "样式 1")
     page.keyboard.press("ArrowLeft")
-    slot(4, "初稿")
+    slot(4, "样式 1")
     page.locator("#toggleControl").click()
-    slot(4, "优化稿")
-    assert page.locator("#notes textarea").input_value() == "优化稿4"
+    slot(4, "样式 2")
+    assert page.locator("#notes textarea").input_value() == "样式 24"
+    page.context.grant_permissions(["clipboard-read","clipboard-write"])
+    request = "把 D 改成 #FAE287，保持标题字体"
+    page.locator("#comments").click()
+    page.locator("#notes textarea").fill(request)
+    page.locator("#notes textarea").blur()
+    page.locator("#colors").click()
+    page.locator("summary").first.click()
+    page.locator(".samples button").first.click()
+    page.locator("#save:enabled").wait_for()
+    page.get_by_role("button",name="复制批注",exact=True).click()
+    page.locator("#status").get_by_text("已复制当前图批注").wait_for()
+    copied = page.evaluate("navigator.clipboard.readText()")
+    assert len(copied.splitlines())==3 and copied.endswith(request)
+    assert "add --from " in copied and "样式 2" in copied
+    assert copied.count("#")==1 and "(" in copied
     page.locator("#compare").click()
     for i in [4, 1, 2, 3]:
         page.locator("#pairCount").get_by_text(f"{i} / 4").wait_for()
         labels = page.locator("#pairViews b").all_text_contents()
-        assert "初稿" in labels[0] and "优化稿" in labels[1]
+        assert "样式 1" in labels[0] and "样式 2" in labels[1]
         page.keyboard.press("ArrowRight")
     page.locator("#closeCompare").click()
     page.locator("#language").select_option("en")
-    slot(4, "Variant 3 · Refined")
+    slot(4, "Variant 3 · Style 2")
+    page.get_by_role("button",name="Copy notes",exact=True).click()
+    page.locator("#status").get_by_text("Copied. Paste into your agent chat.").wait_for()
+    copied = page.evaluate("navigator.clipboard.readText()")
+    assert len(copied.splitlines())==3 and copied.endswith(request)
+    assert copied.count("#")==1
     page.locator("#requestVariants").click()
     assert "2 drawings" in page.locator("#requestText").input_value()
     page.locator("#closeRequest").click()
@@ -336,9 +356,9 @@ def check_pairs(browser, root):
     manifest.write_text(json.dumps({"mode":"styles","pairs":pairs[2:3]}))
     run(folder, "batch", str(manifest))
     page.goto((folder / "index.html").as_uri())
-    page.locator("#figureName").get_by_text("新风格 1 · 初稿").wait_for()
+    page.locator("#figureName").get_by_text("新风格 1 · 样式 1").wait_for()
     page.locator("#toggleControl").click()
-    page.locator("#figureName").get_by_text("新风格 1 · 优化稿").wait_for()
+    page.locator("#figureName").get_by_text("新风格 1 · 样式 2").wait_for()
     assert page.locator("#variantNav").is_hidden()
     catalog = json.loads((folder / "catalog.js").read_text().split(" = ",1)[1])
     source = catalog["entries"][0]["alternatives"][1]
@@ -349,7 +369,7 @@ def check_pairs(browser, root):
     assert page.locator("#toggleControl").is_hidden()
     assert page.locator("#variantNav").is_hidden()
     page.locator("#compare").click()
-    page.locator("#pairViews b").get_by_text("v1 · 方案 1 · 初稿").wait_for()
+    page.locator("#pairViews b").get_by_text("v1 · 方案 1 · 样式 1").wait_for()
     assert len(list((folder/"versions/1/v003").rglob("figure.svg")))==1
     assert not errors, errors
     page.close()

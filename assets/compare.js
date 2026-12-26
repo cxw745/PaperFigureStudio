@@ -73,7 +73,7 @@ async function showComparison(mode,selected=active){
     const views=get("pairViews")
     views.replaceChildren()
     const labels={
-      byGuide:[say("BEFORE","优化前"),say("AFTER","优化后")],
+      byGuide:[say("LEFT","左图"),say("RIGHT","右图")],
       byControl:[say("DIRECT","直接绘制"),say("SKILL","使用 Skill")],
       byVariant:[say("ACADEMIC","学术原稿"),say("VARIANT","设计稿")],
       byVersion:[say("BEFORE","修改前"),say("AFTER","修改后")],

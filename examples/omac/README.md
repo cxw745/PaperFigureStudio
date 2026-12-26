@@ -1,5 +1,7 @@
 # OMAC · 绘图条件和来源
 
+[下载学术版样式 2 可编辑 PPT](OMAC-academic-style-2.pptx?raw=true) · [查看全部八张图](../../README.md#四种画法两种排版)
+
 [Paper Figure Studio](https://github.com/cxw745/PaperFigureStudio) © 2026 cxw745 · [CC BY-NC-SA 4.0](../../LICENSE) · [商业授权申请](https://github.com/cxw745/PaperFigureStudio/issues/new?title=Commercial%20license%20request)
 
 [ICML 2026 Oral](https://icml.cc/virtual/2026/oral/71174) · [Shijun Li、Hilaf Hasson、Joydeep Ghosh，arXiv:2505.11765v5](https://arxiv.org/abs/2505.11765v5)
@@ -18,7 +20,7 @@
 
 论文 §3.1 区分已有智能体调整、新增智能体、任务前选队、每步选人和消息路由。§§3.2–3.4 用整个团队的训练成绩评价候选。新候选要重新评分，最终配置按训练成绩选择，随后用于测试。
 
-学术版与两张网页风格稿沿用 §4 的三个初始候选设定，B 和 A 进入比较，得到新候选 D。直接版优化稿用四个候选示意组内抽样，A 和 D 产生 E。各图的字母独立编号，短提示词、名次和条形长度均为示意。
+学术版与两张网页风格稿沿用 §4 的三个初始候选设定，B 和 A 进入比较，得到新候选 D。直接版样式 2 用四个候选示意组内抽样，A 和 D 产生 E。各图的字母独立编号，短提示词、名次和条形长度均为示意。
 
 ## Rebuild
 

@@ -4,59 +4,44 @@
 
 [CC BY-NC-SA 4.0](LICENSE) · Noncommercial use · [Request a commercial license](https://github.com/cxw745/PaperFigureStudio/issues/new?title=Commercial%20license%20request)
 
-**One paper, one review page.** Browse four drafts with the arrow keys and toggle their four refinements at the same position. The agent draws the figures. Local scripts manage revisions, styling, annotations and export.
-
-**Drawing model: GPT-6.3 Astra with Medium reasoning in Codex.** This example illustrates [OMAC, an ICML 2026 Oral](https://icml.cc/virtual/2026/oral/71174). The first Fitlab drawing shows three trials in parallel. The revision shows a shared team evaluation and how a new prompt D enters the next round.
-
-![OMAC Fitlab design before and after refinement](docs/omac/pair-en.png)
+**One paper, one review page.** Browse four designs with the arrow keys. Each has two layouts, Style 1 and Style 2. The agent draws the figures. Local scripts manage revisions, styling, annotations and export.
 
 ## First use · attach a paper and paste this into your agent
 
-Attach a PDF, LaTeX source or public paper link. Use an agent with file, terminal and web access. The agent can handle setup and drawing in the same conversation.
-
 ~~~text
-Use https://github.com/cxw745/PaperFigureStudio to draw an English method
-overview for the paper I provided. Handle setup, drawing, checks and delivery.
-
-Check for Node.js 20+ and an existing copy with paired review support.
-Reuse it if available. Otherwise download the repository to a separate
-tool folder. Preserve existing files and follow the root SKILL.md.
-Read the full text, equations and appendices. Exclude this paper's figures,
-internal figure labels and captions. Save a draft drawn from text alone.
-Then consult the separate figure-designer skill and scholarly figures
-matched to the venue and topic. Save the academic draft before visiting
-MUUUUU. Choose two different sites and draw one alternative from the academic
-draft for each site. Apply the refinement guide to each of the four drafts.
-
-Show the key operation through one example. Check labels, connectors and
-grayscale at print width. Keep editable SVG and JSON sources for all four
-pairs in one review page. Open and verify it. Return a clickable link,
-previews, your recommendation and why, sources and any missing checks.
-Search by public topic only. Keep my paper unchanged and do not upload
-the manuscript, drawings or results.
+Download or reuse https://github.com/cxw745/PaperFigureStudio.
+Follow the root SKILL.md to draw an English method overview for the attached paper and send me the review link.
 ~~~
 
-Optionally specify a venue or ask for a motivating example or results plot. For plots, supply the data and metric definitions. Check your agent’s data handling before attaching confidential work.
+## Four designs in two styles
 
-### Optional · install once for future Codex projects
+**GPT-6.3 Astra with Medium reasoning in Codex** drew these eight illustrations of [OMAC, an ICML 2026 Oral](https://icml.cc/virtual/2026/oral/71174). Click any drawing to view its SVG.
+
+| Design | Style 1 | Style 2 |
+| --- | --- | --- |
+| Direct | ![Direct 1](examples/omac/direct/direct-studio.svg) | ![Direct 2](examples/omac/direct/refined.svg) |
+| Academic | ![Academic 1](examples/omac/designed/academic.svg) | ![Academic 2](examples/omac/designed/refined/academic.svg) |
+| Fitlab | ![Fitlab 1](examples/omac/designed/style-a.svg) | ![Fitlab 2](examples/omac/designed/refined/style-a.svg) |
+| Funtech | ![Funtech 1](examples/omac/designed/style-b.svg) | ![Funtech 2](examples/omac/designed/funtech/refined.svg) |
+
+Our pick is the academic design in Style 2. Style 1 saves space with a return arrow. Style 2 gives D a separate row so readers can follow its evaluation before the team ranks all four prompts again.
+
+[Download the editable PowerPoint example (Academic, Style 2)](examples/omac/OMAC-academic-style-2.pptx?raw=true) · [Offline review package](https://github.com/cxw745/PaperFigureStudio/releases/latest)
+
+## Other ways to use the skill
+
+Provide a PDF, LaTeX source or public paper link. Use an agent with file, terminal and web access. For results plots, include the data and metric definitions.
+
+<details>
+<summary>Optional installation for future Codex projects</summary>
 
 ~~~text
-Use $skill-installer to install https://github.com/cxw745/PaperFigureStudio
-for my Codex user across projects. The skill is at the repository root.
-Use --repo cxw745/PaperFigureStudio --path . --name paper-figure-studio.
-Check any existing install and preserve local changes. Verify Node.js 20+,
-scripts/studio.mjs and docs/variants.md. Follow examples/omac/README.md
-to build the demo in a separate folder. Confirm it shows four pairs,
-then report the installation path and how to invoke it. Keep this local.
+Use $skill-installer to install the root of https://github.com/cxw745/PaperFigureStudio as paper-figure-studio. Preserve existing installations.
 ~~~
 
-On the next turn, type `$` and select **paper-figure-studio**. Attach your manuscript and send this request.
+Next time, attach your paper and send `$paper-figure-studio Draw an English method overview for this paper.`
 
-~~~text
-$paper-figure-studio Draw an English method overview for this paper. Create the default four pairs and open the review page.
-~~~
-
-Other agents can follow [SKILL.md](SKILL.md) directly. Packaging the local viewer requires Node.js 20+ and no npm packages or API key. The agent handles PDF reading, research and drawing. Use [figure-designer](https://github.com/HKUSTDial/Supervisor-Skills/tree/30759eb2fb907f7263cbae40e2d9720f5294a526/skills/figure-designer) separately under its license. Report if it is unavailable.
+</details>
 
 ### After choosing a drawing
 
@@ -70,7 +55,7 @@ The browser saves notes locally. Paste them into chat to share them. Refresh the
 
 All eight drawings used **GPT-6.3 Astra with Medium reasoning**. The direct and academic drafts started in independent Codex contexts with text from all 29 pages of [OMAC v5](https://arxiv.org/abs/2505.11765v5), including equations and appendices. We excluded the paper’s figures, internal labels and captions. The viewer has no model dependency.
 
-| Draft | Design input | Refinement |
+| Style 1 | Design input | Layout change in Style 2 |
 | --- | --- | --- |
 | [Direct](examples/omac/direct/direct-studio.svg) | Manuscript text only | [Track individual prompts](examples/omac/direct/refined.svg) |
 | [Academic](examples/omac/designed/academic.svg) | figure-designer and two ICML 2025 references | [Show D in its own trial](examples/omac/designed/refined/academic.svg) |
@@ -81,16 +66,33 @@ Both website treatments started from the saved academic draft. Only the initial 
 
 ## Review
 
-![OMAC navigation and local editing controls](docs/omac/gallery-en.png)
+![Selecting prompt D and adding a note](docs/omac/annotate-en.png)
 
 Open **figures/index.html** and select **English** at the top. The viewer starts in Chinese. Drawings stay in their original language unless a translation is supplied.
 
-- Use **← / →** across four slots. Toggle the stage at the same position or browse all four pairs under **Before & after**.
+- Use **← / →** across four slots. Toggle the style at the same position or browse all four pairs under **Compare**.
 - Under **Next round**, choose a number of additional styles. Each new website reference adds a draft and refinement. Copy the request to the agent. Feedback on a selection adds only one edited drawing and preserves its parent for comparison.
-- Adjust component colors, backgrounds and available connector styles. Circle a region, add a note and copy the settings and coordinates. Notes and styles are saved separately for each draft in the current browser. Export before changing devices.
+- **Copy notes** includes the drawing ID, coordinates and your comments. Color requests typed into a note are preserved. Palette and styling settings stay in the browser and in the downloaded SVG.
 - Save an unmarked SVG or an annotated PNG. Keep the whole folder together. Refresh after adding a revision.
 
 Node.js 20+ is required to build the gallery. See [variant sets](docs/variants.md), [input format](docs/format.md), [visual design](references/visual-design.md), [web references](references/web-variants.md) and [credits and license](README.md#来源与许可).
+
+## Comparison screenshots
+
+![Direct](docs/omac/compare-1.png)
+![Academic](docs/omac/compare-2.png)
+![Fitlab](docs/omac/compare-3.png)
+![Funtech](docs/omac/compare-4.png)
+
+## Five illustrated tips (Chinese)
+
+| Style 1 | Style 2 | Choosing a design |
+| --- | --- | --- |
+| ![Style 1](docs/omac/guide/01.png) | ![Style 2](docs/omac/guide/02.png) | ![Comparison](docs/omac/guide/03.png) |
+
+| Adding a note | Getting started |
+| --- | --- |
+| ![Notes](docs/omac/guide/04.png) | ![Prompt](docs/omac/guide/05.png) |
 
 ## License and attribution
 

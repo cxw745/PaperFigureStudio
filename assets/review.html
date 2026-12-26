@@ -519,9 +519,12 @@ function coordinates([x,y]){
   return "("+x+", "+y+")"
 }
 get("copy").onclick=async()=>{
+  if(!marks().length){
+    get("status").textContent=say("Add a note on the figure first.","请先在图上添加批注。")
+    return
+  }
   const lines=[paper+" · "+figureLabel(entries[active].group)+" · "+current().name+say(", image ","，原图 ")+board.width+"×"+board.height+say(", origin at top left","，左上角为原点")]
   lines.push(say("Revise only this drawing. Add one revision with ","仅改当前图，下一轮只追加一张，使用 ")+"add --from "+entries[active].uid)
-  if(current().svg) lines.push(...styleLines(current()))
   marks().forEach((mark,i)=>{
     const step=Math.max(1,Math.ceil(mark.points.length/12))
     const points=mark.points.filter((p,j)=>j%step===0||j===mark.points.length-1)

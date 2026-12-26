@@ -173,36 +173,6 @@ async function renderFigure(fig){
     get("save").disabled=false
   }
 }
-function styleLines(fig){
-  const s=fig.style
-  if(language==="en"){
-    const lines=["Colors  "+fig.roles.map((r,i)=>r.name+" "+s.colors[i].toUpperCase()).join(", ")]
-    lines.push("Base  "+fig.roles[s.primary].name+" "+s.colors[s.primary]+" | Text "+(s.ink??"original"))
-    lines.push("Transparency  "+fig.roles.map((r,i)=>r.name+" "+s.transparency[i]+"%").join(", "))
-    if(fig.panels.length){
-      const panels=fig.panels.map((p,i)=>p.name+" "+(s.enabled[i]?s.backs[i]??"auto":"off"))
-      lines.push("Canvas "+s.paperColor+" | "+panels.join(" | "))
-      lines.push("Panel tint "+s.tint+"% | Border "+s.edge+" "+ui(s.outline)+" | Radius "+s.radius+" | "+(ui(s.decoration)||"No accents"))
-      if(fig.elbows.length) lines.push("Connector radius "+s.bend)
-      if(fig.root.querySelector("#review-badges,.pf-badges")) lines.push(s.badges?"Numbered badges":"Plain numbering")
-      if(fig.root.querySelector("#review-lines,.pf-lines")) lines.push(s.lines?"Show title rules":"Hide title rules")
-    }
-    return lines
-  }
-  const lines=["配色　"+fig.roles.map((role,i)=>role.name+" "+s.colors[i].toUpperCase()).join("，")]
-  lines.push("主色　"+fig.roles[s.primary].name+" "+s.colors[s.primary]+"｜文字 "+(s.ink??"跟随原图"))
-  lines.push("透明度　"+fig.roles.map((role,i)=>role.name+" "+s.transparency[i]+"%").join("，"))
-  if(fig.panels.length){
-    if(s.decoration) lines.push("分区装饰 "+s.decoration)
-    const enabled=fig.panels.filter((p,i)=>s.enabled[i]).map(p=>p.name)
-    lines.push("分区　"+(enabled.join("、")||"无")+"｜底色 "+s.tint+"%｜边框 "+s.edge+" "+s.outline+"｜外框圆角 "+s.radius)
-    lines.push("画布 "+s.paperColor+"｜"+fig.panels.map((p,i)=>p.name+" "+(s.backs[i]??"自动")).join("｜"))
-    if(fig.elbows.length) lines.push(s.bend?"连线圆角 "+s.bend:"连线直角")
-    if(fig.root.querySelector("#review-badges,.pf-badges")) lines.push(s.badges?"圆形编号":"普通编号")
-    if(fig.root.querySelector("#review-lines,.pf-lines")) lines.push(s.lines?"显示标题分隔线":"隐藏标题分隔线")
-  }
-  return lines
-}
 function setupStudio(){
   const fig=current()
   get("save").disabled=false
@@ -210,8 +180,8 @@ function setupStudio(){
   get("layout").hidden=!fig.panels?.length
   get("background").hidden=!fig.panels?.length
   get("svgSave").hidden=!fig.svg
-  get("copy").textContent=fig.svg?say("Copy settings & notes","复制配色与批注"):say("Copy notes","复制批注")
-  get("guide").textContent=fig.svg?say("Paste settings and notes into your agent chat. SVG excludes notes.","复制配色与批注发回对话，或下载无批注的 SVG。"):say("Export the annotated figure and send it to your agent.","导出当前图和对应意见，发回对话即可。")
+  get("copy").textContent=say("Copy notes","复制批注")
+  get("guide").textContent=fig.svg?say("Copy notes for your agent. Download the SVG to keep your colors and styling.","复制批注发给 Agent。下载 SVG 可保留当前配色与样式。"):say("Copy notes or send the annotated PNG to your agent.","复制批注或将带批注的 PNG 发给 Agent。")
   showPane(fig.svg?"colors":"comments")
 }
 function changeStyle(edit,remember=true,redraw=true){

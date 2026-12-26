@@ -49,10 +49,10 @@ function localizePage(){
   const buttons={
     requestVariants:["Next round","下轮稿数"],requestTitle:["How many new styles?","新增几种风格"],
     closeRequest:["Close","关闭"],copyRequest:["Copy request for agent","复制给 Agent"],
-    requestHelp:["Choose how many new website styles to add. Each adds a draft and a refinement. Send the request to your agent. This page stays offline.","选新增风格数。每种风格增加初稿和优化稿两张。把要求发给 Agent，网页不会联网生成。"],
-    byGuide:["Draft vs. refined","优化前后"],
+    requestHelp:["Choose how many new designs to add. Each comes in two styles. Send the request to your agent. This page stays offline.","选新增风格数。每组有样式 1 和样式 2 两张。把要求发给 Agent，网页不会联网生成。"],
+    byGuide:["Compare styles","样式对比"],
     byControl:["Direct vs. skill","直接版对比"],byVariant:["Within round","同轮对比"],
-    compare:["Before & after","前后对比"],closeCompare:["Close","关闭"],svgSave:["Save SVG","下载 SVG"],
+    compare:["Compare","对比图稿"],closeCompare:["Close","关闭"],svgSave:["Save SVG","下载 SVG"],
     byVersion:["Versions","版本对比"],byStyle:["Original vs. styled","配色前后"],
     save:["Export PNG","导出批注 PNG"],undo:["Undo","撤销"],redo:["Redo","重做"],
     colors:["Colors","配色"],layout:["Style","样式"],background:["Background","底色"],comments:["Notes","批注"],noteTitle:["Feedback","修改意见"]

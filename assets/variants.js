@@ -9,7 +9,7 @@ function drawingID(entry){
   if(batch.pairing){
     const offset=entries.indexOf(entry)-batch.first
     const pair=Math.floor(offset/2)
-    const stages=offset%2?say("Refined","优化稿"):say("Draft","初稿")
+    const stages=offset%2?say("Style 2","样式 2"):say("Style 1","样式 1")
     const name=batch.pairing.mode==="styles"?say("Style ","新风格 ")+(pair+1):
       pair===0?say("Direct","直接版"):say("Variant ","方案 ")+pair
     return prefix+" · "+name+" · "+stages
@@ -28,7 +28,7 @@ function updateVariants(index){
   get("variantNav").hidden=count<2
   get("variantCount").textContent=(position+1)+" / "+count
   get("toggleControl").hidden=!pairing
-  get("toggleControl").textContent=refined?say("Show drafts","看初稿"):say("Show refinements","看优化稿")
+  get("toggleControl").textContent=refined?say("Show style 1","看样式 1"):say("Show style 2","看样式 2")
   get("toggleControl").setAttribute("aria-pressed",String(Boolean(refined)))
 }
 function stepVariant(step){
@@ -87,7 +87,7 @@ function updateRequest(){
   const source=paper+" · "+figureLabel(group)+" · "+drawingID(entries[active])
   message.value=source+"\n"+say(
     "Use Paper Figure Studio to add "+n+" new styles ("+(2*n)+" drawings). Check prior references, choose a fresh MUUUUU site per style and start each from the saved academic draft. Preserve the science. Save each draft, then refine it using the guide. Append only these pairs with mode=styles and batch --count "+n+". Return the same review link.",
-    "请用 Paper Figure Studio 追加 "+n+" 种新风格，共 "+(2*n)+" 张。核对历次参考，从 MUUUUU 为每种风格另选一个未用过的网站，从已保存的学术初稿分别设计，保持科学含义。每份先存初稿，再按指南单独优化。仅追加新图对，使用 mode=styles 和 batch --count "+n+"，返回原审图链接。"
+    "请用 Paper Figure Studio 追加 "+n+" 种新风格，共 "+(2*n)+" 张。核对历次参考，从 MUUUUU 为每种风格另选一个未用过的网站，从已保存的学术版分别设计，保持科学含义。先存样式 1，再按指南调整排版，另存样式 2。仅追加新图对，使用 mode=styles 和 batch --count "+n+"，返回原审图链接。"
   )
   try{
     storage?.setItem(countKey(),String(n))

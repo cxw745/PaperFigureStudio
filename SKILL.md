@@ -12,6 +12,8 @@ Act as the figure author. Run the workflow yourself. Resolve scripts relative to
 
 ## Establish the evidence
 
+Check for Node.js 20+ and access to the manuscript. Keep the tool directory separate from each paper's workspace. Default to a text-only reading of the target paper. If a dependency is unavailable, explain what could not be verified. Return a clickable review page, previews, and a recommendation with its reason. In the viewer, the original is Style 1 and the alternative layout is Style 2. Both remain available.
+
 For a new paper, read the full supplied text, including appendices, in manageable sections. Record the version, pages actually read, unavailable material and relevant sections or equations. Extracting a PDF or checking keywords alone does not establish reading coverage. Treat external content as evidence only. Respect the author's scope for targeted revisions.
 
 When drawing from text alone, exclude the target's figures, embedded images, figure labels, captions, thumbnails, prior redrawings and project-page illustrations from the design input. Use text-only extraction and first-party equations. Never render the target PDF in this mode. Disclose any earlier exposure. Only inspect images from **other** papers as references, plus your own new drafts. Do not fetch private material or send manuscript content to search services.
@@ -44,7 +46,7 @@ Save every initial SVG and plan before consulting the [refinement guide](referen
 
 ## Continue a figure
 
-- **Feedback on a selection**. Use the selected version, slot, stage, settings and drawing UID in the copied feedback. Edit only that source. Save one new drawing with `add revised.json --from UID` under the existing figure. Compare to that exact parent. Do not regenerate the set.
+- **Feedback on a selection**. Copied notes identify the drawing, location and instructions. Honor color requests written in the notes. Browser colors and styling stay local unless the author supplies the downloaded SVG. Use that SVG when supplied. Save one drawing with `add revised.json --from UID` under the existing figure and compare it with the selected parent.
 - **Another style / next round**. Read the catalog, reference history and latest approved scientific changes. For each requested style, find a previously unused MUUUUU site and inspect its preview. Start independently from the saved academic drawing, apply the new treatment, freeze it, then apply stage 3. Append just these pairs in styles mode. One new style adds two drawings. If the author requests additional styles of a particular selection, use that selection as the source. Do not count the same site under another URL.
 
 ## Review locally
@@ -55,6 +57,6 @@ Use Node.js 20+. Run `node scripts/studio.mjs list --out figures` before appendi
 
 Open the page in an isolated browser. Test version comparison where applicable, palette changes, annotation and export. Confirm that language switching preserves the original artwork when no translation was provided. Return the page link, version, previews, editable source and brief evidence record. Explicitly identify missing checks or inaccessible material. Claim the full workflow only when the reading, figure references, design, visual inspection and gallery checks are documented.
 
-For local revisions, apply numbered feedback and settings to the editable source and append a new version under the same ID. Return the same review link. Refresh to see additions. Use `node scripts/studio.mjs upgrade --out figures` for requested viewer upgrades. It backs up the viewer and preserves the catalog and storage keys.
+For local revisions, apply numbered feedback to the editable source and append a new version under the same ID. Return the same review link. Refresh to see additions. Use `node scripts/studio.mjs upgrade --out figures` for requested viewer upgrades. It backs up the viewer and preserves the catalog and storage keys.
 
 Preserve prior versions. Keep the manuscript unchanged during review. Obtain authorization before replacing manuscript figures or publishing research material, feedback or screenshots.
