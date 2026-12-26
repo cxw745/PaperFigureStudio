@@ -19,12 +19,23 @@ Agent 负责读论文、核对方法和画图。本地脚本把图稿整理进�
 
 **示例模型为 GPT-6.3 Astra，推理强度 Medium。** 同一篇 ICML 2026 Oral 论文 [OMAC](https://icml.cc/virtual/2026/oral/71174)，同一份文字输入。下方八张图均可点击查看矢量原稿。
 
-| 画法 | 样式 1 | 样式 2 |
-| --- | --- | --- |
-| 直接版 | [![直接版样式 1](examples/omac/direct/direct-studio.svg)](examples/omac/direct/direct-studio.svg) | [![直接版样式 2](examples/omac/direct/refined.svg)](examples/omac/direct/refined.svg) |
-| 学术版 | [![学术版样式 1](examples/omac/designed/academic.svg)](examples/omac/designed/academic.svg) | [![学术版样式 2](examples/omac/designed/refined/academic.svg)](examples/omac/designed/refined/academic.svg) |
-| Fitlab | [![Fitlab 样式 1](examples/omac/designed/style-a.svg)](examples/omac/designed/style-a.svg) | [![Fitlab 样式 2](examples/omac/designed/refined/style-a.svg)](examples/omac/designed/refined/style-a.svg) |
-| Funtech | [![Funtech 样式 1](examples/omac/designed/style-b.svg)](examples/omac/designed/style-b.svg) | [![Funtech 样式 2](examples/omac/designed/funtech/refined.svg)](examples/omac/designed/funtech/refined.svg) |
+每组左侧是样式 1，右侧是样式 2。
+
+**直接版**
+
+<p><a href="examples/omac/direct/direct-studio.svg"><img width="49%" src="examples/omac/direct/direct-studio.svg" alt="直接版样式 1"></a> <a href="examples/omac/direct/refined.svg"><img width="49%" src="examples/omac/direct/refined.svg" alt="直接版样式 2"></a></p>
+
+**学术版**
+
+<p><a href="examples/omac/designed/academic.svg"><img width="49%" src="examples/omac/designed/academic.svg" alt="学术版样式 1"></a> <a href="examples/omac/designed/refined/academic.svg"><img width="49%" src="examples/omac/designed/refined/academic.svg" alt="学术版样式 2"></a></p>
+
+**Fitlab**
+
+<p><a href="examples/omac/designed/style-a.svg"><img width="49%" src="examples/omac/designed/style-a.svg" alt="Fitlab 样式 1"></a> <a href="examples/omac/designed/refined/style-a.svg"><img width="49%" src="examples/omac/designed/refined/style-a.svg" alt="Fitlab 样式 2"></a></p>
+
+**Funtech**
+
+<p><a href="examples/omac/designed/style-b.svg"><img width="49%" src="examples/omac/designed/style-b.svg" alt="Funtech 样式 1"></a> <a href="examples/omac/designed/funtech/refined.svg"><img width="49%" src="examples/omac/designed/funtech/refined.svg" alt="Funtech 样式 2"></a></p>
 
 **这一轮我选了学术版的样式 2。** 样式 1 用一条回传箭头交代下一轮，版面更紧凑。样式 2 给新候选 D 单独留了一行，可以顺着箭头看到它如何接受同一团队的评测，再和 A、B、C 一起重新排名。
 
@@ -47,11 +58,9 @@ Agent 负责读论文、核对方法和画图。本地脚本把图稿整理进�
 
 ### 选中一张后，怎么继续？
 
-| 想做什么 | 操作和可复制的指令 |
-| --- | --- |
-| 只改一张 | 圈选位置并填写意见，点“复制批注”，粘贴给 Agent。想改颜色也可以直接写在批注里。 |
-| 再试一种风格 | 点“下轮稿数”，选 1，复制给 Agent。也可以说“再找一个没用过的网站，按新风格画两种排版。” |
-| 交付定稿 | “导出当前选中稿的 SVG、矢量 PDF 和 PNG，保留现有配色，不带批注。”若已在网页调色，请附上下载的 SVG。 |
+- **只改一张**。圈选位置并填写意见，点“复制批注”，粘贴给 Agent。想改颜色也可以直接写在批注里。
+- **再试一种风格**。点“下轮稿数”，选 1，复制给 Agent。也可以说“再找一个没用过的网站，按新风格画两种排版。”
+- **交付定稿**。告诉 Agent “导出当前选中稿的 SVG、矢量 PDF 和 PNG，保留现有配色，不带批注。”若已在网页调色，请附上下载的 SVG。
 
 批注保存在当前浏览器里，点“复制”后需要粘贴给 Agent。新稿完成后刷新原页面即可。若 Agent 运行在远端，请让它打包整个 `figures/` 目录，下载解压后打开 `index.html`。
 
@@ -59,12 +68,12 @@ Agent 负责读论文、核对方法和画图。本地脚本把图稿整理进�
 
 这八张英文方法图都由 Codex 中的 **GPT-6.3 Astra（Medium）** 绘制。直接版与学术版使用独立会话，读取同一份 [OMAC 论文 v5](https://arxiv.org/abs/2505.11765v5) 全部 29 页的文字、公式和附录，排除了原图、图内标记和图注。保存学术版后才查网页设计参考。模型和推理强度是本次示例的条件，工具本身不绑定模型。
 
-| 样式 1 | 绘制条件 | 样式 2 的[排版变化](references/refinement.md) |
-| --- | --- | --- |
-| [直接版](examples/omac/direct/direct-studio.svg) | 仅依据论文文字 | [跟踪候选提示词的变化](examples/omac/direct/refined.svg) |
-| [方案一 · 学术版](examples/omac/designed/academic.svg) | 使用 figure-designer，参考两篇 ICML 2025 论文 | [给新候选 D 单列一次团队评测](examples/omac/designed/refined/academic.svg) |
-| [方案二 · Fitlab](examples/omac/designed/style-a.svg) | 参考 [Fitlab](https://muuuuu.org/zh/industry/sports/25541.html) 的双色分区 | [展示候选集合如何扩大](examples/omac/designed/refined/style-a.svg) |
-| [方案三 · Funtech](examples/omac/designed/style-b.svg) | 参考 [Funtech](https://muuuuu.org/zh/color/black/25518.html) 的中心构图 | [用弧线标出返回评测的路径](examples/omac/designed/funtech/refined.svg) |
+- **直接版**只读论文文字，样式 2 用字母跟踪候选提示词的变化。
+- **学术版**使用 figure-designer，参考两篇 ICML 2025 论文。样式 2 为新候选 D 单列一次团队评测。
+- **[Fitlab](https://muuuuu.org/zh/industry/sports/25541.html)** 借鉴双色分区，样式 2 展示候选集合如何扩大。
+- **[Funtech](https://muuuuu.org/zh/color/black/25518.html)** 借鉴中心构图，样式 2 用弧线标出返回评测的路径。
+
+[查看排版指南](references/refinement.md)
 
 只有直接版样式 1 没有使用绘图指南。候选提示词与排名用于解释算法，不代表逐条实验成绩。单篇示例展示设计取舍，无法据此估计工具的平均收益。[完整条件及来源](examples/omac/README.md)
 
@@ -97,16 +106,6 @@ node scripts/studio.mjs batch examples/omac/pairs.json --paper OMAC --figure 1 -
 ![学术版](docs/omac/compare-2.png)
 ![Fitlab](docs/omac/compare-3.png)
 ![Funtech](docs/omac/compare-4.png)
-
-## 五图上手指南
-
-| 四种画法 | 另一种排版 | 选择学术版的理由 |
-| --- | --- | --- |
-| ![样式 1](docs/omac/guide/01.png) | ![样式 2](docs/omac/guide/02.png) | ![设计对比](docs/omac/guide/03.png) |
-
-| 圈选并复制批注 | 把提示词发给 Agent |
-| --- | --- |
-| ![添加批注](docs/omac/guide/04.png) | ![使用方法](docs/omac/guide/05.png) |
 
 ## 来源与许可
 

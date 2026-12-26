@@ -17,12 +17,23 @@ Follow the root SKILL.md to draw an English method overview for the attached pap
 
 **GPT-6.3 Astra with Medium reasoning in Codex** drew these eight illustrations of [OMAC, an ICML 2026 Oral](https://icml.cc/virtual/2026/oral/71174). Click any drawing to view its SVG.
 
-| Design | Style 1 | Style 2 |
-| --- | --- | --- |
-| Direct | ![Direct 1](examples/omac/direct/direct-studio.svg) | ![Direct 2](examples/omac/direct/refined.svg) |
-| Academic | ![Academic 1](examples/omac/designed/academic.svg) | ![Academic 2](examples/omac/designed/refined/academic.svg) |
-| Fitlab | ![Fitlab 1](examples/omac/designed/style-a.svg) | ![Fitlab 2](examples/omac/designed/refined/style-a.svg) |
-| Funtech | ![Funtech 1](examples/omac/designed/style-b.svg) | ![Funtech 2](examples/omac/designed/funtech/refined.svg) |
+Each pair shows Style 1 on the left and Style 2 on the right.
+
+**Direct**
+
+<p><a href="examples/omac/direct/direct-studio.svg"><img width="49%" src="examples/omac/direct/direct-studio.svg" alt="Direct style 1"></a> <a href="examples/omac/direct/refined.svg"><img width="49%" src="examples/omac/direct/refined.svg" alt="Direct style 2"></a></p>
+
+**Academic**
+
+<p><a href="examples/omac/designed/academic.svg"><img width="49%" src="examples/omac/designed/academic.svg" alt="Academic style 1"></a> <a href="examples/omac/designed/refined/academic.svg"><img width="49%" src="examples/omac/designed/refined/academic.svg" alt="Academic style 2"></a></p>
+
+**Fitlab**
+
+<p><a href="examples/omac/designed/style-a.svg"><img width="49%" src="examples/omac/designed/style-a.svg" alt="Fitlab style 1"></a> <a href="examples/omac/designed/refined/style-a.svg"><img width="49%" src="examples/omac/designed/refined/style-a.svg" alt="Fitlab style 2"></a></p>
+
+**Funtech**
+
+<p><a href="examples/omac/designed/style-b.svg"><img width="49%" src="examples/omac/designed/style-b.svg" alt="Funtech style 1"></a> <a href="examples/omac/designed/funtech/refined.svg"><img width="49%" src="examples/omac/designed/funtech/refined.svg" alt="Funtech style 2"></a></p>
 
 Our pick is the academic design in Style 2. Style 1 saves space with a return arrow. Style 2 gives D a separate row so readers can follow its evaluation before the team ranks all four prompts again.
 
@@ -55,12 +66,10 @@ The browser saves notes locally. Paste them into chat to share them. Refresh the
 
 All eight drawings used **GPT-6.3 Astra with Medium reasoning**. The direct and academic drafts started in independent Codex contexts with text from all 29 pages of [OMAC v5](https://arxiv.org/abs/2505.11765v5), including equations and appendices. We excluded the paper’s figures, internal labels and captions. The viewer has no model dependency.
 
-| Style 1 | Design input | Layout change in Style 2 |
-| --- | --- | --- |
-| [Direct](examples/omac/direct/direct-studio.svg) | Manuscript text only | [Track individual prompts](examples/omac/direct/refined.svg) |
-| [Academic](examples/omac/designed/academic.svg) | figure-designer and two ICML 2025 references | [Show D in its own trial](examples/omac/designed/refined/academic.svg) |
-| [Fitlab](examples/omac/designed/style-a.svg) | [Split layout](https://muuuuu.org/zh/industry/sports/25541.html) | [Show D joining the pool](examples/omac/designed/refined/style-a.svg) |
-| [Funtech](examples/omac/designed/style-b.svg) | [Central grouping](https://muuuuu.org/zh/color/black/25518.html) | [Trace the return to evaluation](examples/omac/designed/funtech/refined.svg) |
+- **Direct** uses only the manuscript text. Style 2 tracks individual prompts.
+- **Academic** uses figure-designer and two ICML 2025 references. Style 2 gives D its own trial.
+- **[Fitlab](https://muuuuu.org/zh/industry/sports/25541.html)** uses a split layout. Style 2 shows D joining the pool.
+- **[Funtech](https://muuuuu.org/zh/color/black/25518.html)** groups the trials in the center. Style 2 traces the return to evaluation.
 
 Both website treatments started from the saved academic draft. Only the initial direct drawing is an unassisted control. Prompts and ranks are schematic. One example illustrates design choices and cannot establish an average effect. [Sources and commands](examples/omac/README.md).
 
@@ -83,16 +92,6 @@ Node.js 20+ is required to build the gallery. See [variant sets](docs/variants.m
 ![Academic](docs/omac/compare-2.png)
 ![Fitlab](docs/omac/compare-3.png)
 ![Funtech](docs/omac/compare-4.png)
-
-## Five illustrated tips (Chinese)
-
-| Style 1 | Style 2 | Choosing a design |
-| --- | --- | --- |
-| ![Style 1](docs/omac/guide/01.png) | ![Style 2](docs/omac/guide/02.png) | ![Comparison](docs/omac/guide/03.png) |
-
-| Adding a note | Getting started |
-| --- | --- |
-| ![Notes](docs/omac/guide/04.png) | ![Prompt](docs/omac/guide/05.png) |
 
 ## License and attribution
 
